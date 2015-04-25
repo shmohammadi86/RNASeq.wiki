@@ -2,7 +2,7 @@
 
 Here is the outline of what will be covered:
 
-1. [Quality control](/QC) 
+1. [Quality control](./QC) 
 2. Read alignment
 ⋅⋅* TopHat/ Bowtie
 ⋅⋅* HPG Aligner
