@@ -1,5 +1,4 @@
-====== my first section ======
-Welcome to the RNASeq wiki!
-====== my first section ======
+# RNA-Seq hands-on workshop
 
-====== my third section ======
+Here is the outline of what will be covered:
+
