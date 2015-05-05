@@ -32,8 +32,16 @@ echo -e "Genes\tt7r1\tt7r2\tt7r3\tt21r1\tt21r2\tt21r3" > matrix.part1
 paste t7rep*.counts t21rep*.counts > matrix.part2 cut -f 1,2,4,6,8,10,12 matrix.part2 > matrix.part3 cat matrix.part1 matrix.part3 > counts_matrix.txt
 ```
 
-#The complete matrix is counts_matrix.txt >
+The complete matrix is counts_matrix.txt 
+
+```
 head counts_matrix.txt // View the top of the matrix wc –l counts_matrix.txt
-# Count number of lines in file.971 lines are present
-#Remove last 5 lines of HTSeq statistics information from the file
+```
+
+Count number of lines in file.971 lines are present
+
+Remove last 5 lines of HTSeq statistics information from the file
+
+```
 sed ‘967,971d’ < counts_matrix.txt > counts_matrix_final.txt
+```
