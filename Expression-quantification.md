@@ -1,6 +1,6 @@
 # Expression quantification/ count normalization
 
-## Making a counts matrix
+## Making a counts matrix using HTSeq
 
 ### Sort the bam files
 
@@ -44,4 +44,33 @@ Remove last 5 lines of HTSeq statistics information from the file
 
 ```
 sed ‘967,971d’ < counts_matrix.txt > counts_matrix_final.txt
+```
+
+## Normalizing counts to report FPKM/ RPKM
+
+## Computing probability of expression in a given sample 
+UPC_RNASeq can correct for the GC content and length of each genomic region. Users
+who wish to perform this correction must provide an annotation file. This tab-separated
+file should contain a row for each genomic region. The first column should contain
+a unique identifier that corresponds to identifiers from the read-count input file. The
+second column should indicate the length of the genomic region. And the third column
+should specify the number of G or C bases in the region.
+
+```
+AAB 1767 640
+AAC 654 333
+AAD 4644 2039
+AAE 2629 1011
+```
+
+Alternatively, annotation files can be generated via the ParseMetaFromGtfFile function.
+This function parses gene length and GC information from GTF files (see http:
+//uswest.ensembl.org/info/website/upload/gff.html), which are used commonly
+for RNA-Seq analyses.
+
+``` R
+source("http://bioconductor.org/biocLite.R")
+biocLite("SCAN.UPC")
+library(SCAN.UPC)
+p_vec = UPC_RNASeq("ReadCounts.txt", "Annotation.txt") 
 ```
