@@ -5,15 +5,16 @@
 ## Identifying the problems (FastQC)
 FastQC provides a way to look at the quality of the dataset
 
-run FastQC to look at the quality of the data:
+FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced by FastQC are particularly useful for RNA-Seq datasets.  The plots I find most useful are:
+* Per base sequence quality - allows you to determine whether data should be trimmed
+* Per sequence quality scores - allows you to look at overall quality of the reads
+* Overrepresented sequences - allows you to look for adapter contamination
+
+To run FastQC to look at the quality of the data:
 ```
 fastqc t21rep1_1.fastq t21rep1_2.fastq t21rep2_1.fastq t21rep2_2.fastq t21rep3_1.fastq t21rep3_2.fastq t7rep1_1.fastq t7rep1_2.fastq t7rep2_1.fastq t7rep2_2.fastq t7rep3_1.fastq t7rep3_2.fastq   -outdir fastQCreports
 ```
 
-FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced by FastQC are particularly useful for RNA-Seq datasets.  The plots I find most useful are:
-* Per base sequence quality
-* Per sequence quality scores
-* Overrepresented sequences
 
 Additional Tools to identify issues in RNA-Seq data:
 * FASTX-Toolkit (http://hannonlab.cshl.edu/fastx_toolkit/)
