@@ -14,7 +14,7 @@ FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots pro
 Run this from scripts/QC folder: 
 
 ```
-fastqc -o f020_res_fastqc /Users/nadia/RNASeq/datasets/QC_test/f010_raw_mirna.fastq
+fastqc -o f020_res_fastqc ~/RNASeq/datasets/QC_test/f010_raw_mirna.fastq
 ````
 
 
