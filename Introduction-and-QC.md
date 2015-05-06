@@ -1,4 +1,21 @@
+#Introduction
+
+##The Central Dogma of Molecular Biology
+
+##RNA-Seq
+Definition, objectives
+
+###Protocol
+1. Library Preparation
+2. Sequencing
+
+##Generic Data Analysis Pipeline for RNA-Seq 
+
 # Quality control of RNA-Seq reads
+
+##FastQ Format
+
+###Quality Scores
 
 ## Common problems and their sources
 
