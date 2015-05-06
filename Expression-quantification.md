@@ -1,5 +1,9 @@
 # Expression quantification/ count normalization
 
+> In terms of normalization, read coverage generally provides a rather robust measure for comparing different genomic regions within the same sample. Exceptions to this are generally a result of alignment problems in repetitive or duplicative regions.
+
+## Counting reads 
+
 ## Making a counts matrix using HTSeq
 
 ### Sort the bam files
@@ -47,6 +51,21 @@ sed ‘967,971d’ < counts_matrix.txt > counts_matrix_final.txt
 ```
 
 ## Normalizing counts to report FPKM/ RPKM
+
+> The popular reads per kilobase per million mapped reads (RPKM)
+measure takes care of normalizing for the two most obvious
+factors affecting the raw number of reads per gene, transcript,
+or exon: the total number of reads produced and
+their length [39]. The RPKM measure is simple and
+straightforward, but does not fully solve the betweensample
+normalization issue. More subtle biases, resulting
+from variations in transcript length distribution in the
+sample, coverage dependence on local sequence due to
+GC content, priming and other biases, and variability in
+mappability of different regions were detected
+
+http://www.cell.com/trends/genetics/pdf/S0168-9525(13)00089-9.pdf
+
 
 ## Computing probability of expression in a given sample 
 UPC_RNASeq can correct for the GC content and length of each genomic region. Users
