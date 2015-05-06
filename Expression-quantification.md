@@ -138,3 +138,7 @@ biocLite("SCAN.UPC")
 library(SCAN.UPC)
 p_vec = UPC_RNASeq("ReadCounts.txt", "Annotation.txt") 
 ```
+
+## CuffQuant/CuffNorm
+
+![Tuxedo pipeline](http://cole-trapnell-lab.github.io/cufflinks/images/tuxedo_workflow.png)
