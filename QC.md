@@ -10,10 +10,14 @@ FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots pro
 * Per sequence quality scores - allows you to look at overall quality of the reads
 * Overrepresented sequences - allows you to look for adapter contamination
 
-To run FastQC to look at the quality of the data:
+
+Run this from scripts/QC folder: 
+
 ```
-fastqc t21rep1_1.fastq t21rep1_2.fastq t21rep2_1.fastq t21rep2_2.fastq t21rep3_1.fastq t21rep3_2.fastq t7rep1_1.fastq t7rep1_2.fastq t7rep2_1.fastq t7rep2_2.fastq t7rep3_1.fastq t7rep3_2.fastq   -outdir fastQCreports
-```
+fastqc -o f020_res_fastqc /Users/nadia/RNASeq/datasets/QC_test/f010_raw_mirna.fastq
+````
+
+
 
 
 Additional Tools to identify issues in RNA-Seq data:
