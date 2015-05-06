@@ -1,5 +1,7 @@
 # Visualization and post-processing
 
-## Visualization using IGV
+## CummeRbund
+
+## Visualizing alignments using IGV
 
 ## Automation using SystemPipeR
