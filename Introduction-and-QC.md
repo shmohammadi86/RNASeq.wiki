@@ -8,8 +8,9 @@ Definition, objectives
 ###Protocol
 1. Library Preparation
 2. Fragmentation and cDNA synthesis
-3. Ligation of adapters and Amplification
+3. Amplification and ligation of adapters
 4. Sequencing
+5. Data Analysis (such as quality control, read alignment to a reference genome, transcript quantification, differential expression analysis, etc.)
 
 ##Generic Data Analysis Pipeline for RNA-Seq 
 
