@@ -7,7 +7,9 @@ Definition, objectives
 
 ###Protocol
 1. Library Preparation
-2. Sequencing
+2. Fragmentation and cDNA synthesis
+3. Ligation of adapters and Amplification
+4. Sequencing
 
 ##Generic Data Analysis Pipeline for RNA-Seq 
 
