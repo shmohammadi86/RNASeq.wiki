@@ -69,6 +69,9 @@ look at R2 mapping metrics
 ## Sorting BAM files
 --------------------------------------------------------------------------------
 
+Here is a good reference: http://davetang.org/wiki/tiki-index.php?page=SAMTools
+
+
 Use [SAMtools] to sort the BAM files __by read names__ 
 
     samtools sort -n f021_case_tophat_out/accepted_hits.bam g031_case_sorted_n
