@@ -11,6 +11,8 @@ fastqc t21rep1_1.fastq t21rep1_2.fastq t21rep2_1.fastq t21rep2_2.fastq t21rep3_1
 ```
 Additional Tools to identify issues in RNA-Seq data:
 * FASTX-Toolkit (http://hannonlab.cshl.edu/fastx_toolkit/)
+* RSeQC (http://code.google.com/p/rseqc/)
 * htSeqTools (http://www.bioconductor.org/packages/2.9/bioc/html/htSeqTools.html)
+* RNA-SeQC (http://www.broadinstitute.org/cancer/cga/rna-seqc)
 
 ## Fixing problems (Trimmomatic)
