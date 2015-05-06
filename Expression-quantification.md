@@ -1,14 +1,13 @@
 # Expression quantification/ count normalization
 
-> In terms of normalization, read coverage generally provides a rather robust measure for comparing different genomic regions within the same sample. Exceptions to this are generally a result of alignment problems in repetitive or duplicative regions.
+## Where to get GTF files
 
-## Counting reads 
+## Counting reads with summarizeOverlaps
+http://www.bioconductor.org/help/course-materials/2012/BiocEurope2012/Valerie_Obenchain_summarizeOverlaps.pdf
 
 ## Making a counts matrix using HTSeq
 
 ### Copied From the NGS workshop
-
-
 
     htseq-count --format=bam --stranded=no --type=gene g031_case_sorted_n.bam f005_chr21_genome_annotation.gtf > h041_case.count
 	htseq-count --format=bam --stranded=no --type=gene g032_case_sorted_n.bam f005_chr21_genome_annotation.gtf > h042_case.count
