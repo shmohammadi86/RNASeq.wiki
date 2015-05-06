@@ -50,7 +50,8 @@ And for PE:
 
     tophat2 -o alignments/tophat/rna_chr21_100_hq_pe/ aligners/bowtie/index/Homo_sapiens.GRCh37.75.dna.chromosome.21.fa data/rna_chr21_100_hq_read1.fastq data/rna_chr21_100_hq_read2.fastq
 
-Now align the rna dataset of 150bp with low quality and compare stats.
+__REMARK:__ For __paired end__ samples the left and the right files have to be separated using an __space__.  
+If separated by a __coma__, tophat understands the two files contain reads form the same sample sequenced in a __single end__ protocol.
 
 ## Check mapping logs and metrics
 See all the mapping logs created:
