@@ -8,60 +8,7 @@
 
 ### Copied From the NGS workshop
 
-Sort BAM files
---------------------------------------------------------------------------------
 
-Use [SAMtools] to sort the BAM files __by read names__ 
-
-    samtools sort -n f021_case_tophat_out/accepted_hits.bam g031_case_sorted_n
-    samtools sort -n f022_case_tophat_out/accepted_hits.bam g032_case_sorted_n
-    samtools sort -n f023_case_tophat_out/accepted_hits.bam g033_case_sorted_n
-
-    samtools sort -n f024_cont_tophat_out/accepted_hits.bam g034_cont_sorted_n
-    samtools sort -n f025_cont_tophat_out/accepted_hits.bam g035_cont_sorted_n
-    samtools sort -n f026_cont_tophat_out/accepted_hits.bam g036_cont_sorted_n
-
-This arrangement mode is required by [htseq-count].
-
-You can see how the reads are sorted by name (ie. by pairs) in the BAM file.
-
-    samtools view g031_case_sorted_n.bam | head 
-
-an find the original reads in the fastq file
-
-    grep -A 1 ENST00000270112_43591_43135_1_0_0_0_2:0:0_1:0:0_10 f011_case_read1.fastq
-    grep -A 1 ENST00000270112_43591_43135_1_0_0_0_2:0:0_1:0:0_10 f011_case_read2.fastq
-
-- What does the `-A 1` option does?
-- Where the two reads named exactly the same in the original files?
-
-
-This arrangement of the BAM files by names is needed to use [htseq-count] but
-is not suitable to use other tools like [IGV] for instance.
-Thus sometimes we will need to use two different BAM files per sample, with a different arrangement each.
-
-Use [SAMtools] to sort the BAM files __by chromosome position__ (standard/default sorting)
-
-    samtools sort f021_case_tophat_out/accepted_hits.bam g031_case_sorted
-    samtools sort f022_case_tophat_out/accepted_hits.bam g032_case_sorted
-    samtools sort f023_case_tophat_out/accepted_hits.bam g033_case_sorted
-
-    samtools sort f024_cont_tophat_out/accepted_hits.bam g034_cont_sorted
-    samtools sort f025_cont_tophat_out/accepted_hits.bam g035_cont_sorted
-    samtools sort f026_cont_tophat_out/accepted_hits.bam g036_cont_sorted
-
-And index them (this step is needed by the IGV)
-
-    samtools index g031_case_sorted.bam
-    samtools index g032_case_sorted.bam
-    samtools index g033_case_sorted.bam
-
-    samtools index g034_cont_sorted.bam
-    samtools index g035_cont_sorted.bam
-    samtools index g036_cont_sorted.bam
-
-
-Now we can use [htseq-count] to compute read counts for each sample at __gene_ level
 
     htseq-count --format=bam --stranded=no --type=gene g031_case_sorted_n.bam f005_chr21_genome_annotation.gtf > h041_case.count
 	htseq-count --format=bam --stranded=no --type=gene g032_case_sorted_n.bam f005_chr21_genome_annotation.gtf > h042_case.count
