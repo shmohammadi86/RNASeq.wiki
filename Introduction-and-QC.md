@@ -6,7 +6,7 @@
 Definition, objectives
 
 ###Protocol
-1. Library Preparation
+1. Purify RNA
 2. Fragmentation and cDNA synthesis
 3. Amplification and ligation of adapters
 4. Sequencing
