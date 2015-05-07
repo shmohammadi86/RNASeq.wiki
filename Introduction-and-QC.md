@@ -16,7 +16,8 @@ http://www.biology.arizona.edu/
 
 
 ###Protocol
-1. Purify RNA
+1. Isolate and purify RNA
+1. Assess the purity and yield of RNA
 2. Fragmentation and cDNA synthesis
 3. Amplification and ligation of adapters
 4. Sequencing
