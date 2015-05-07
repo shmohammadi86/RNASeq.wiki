@@ -18,7 +18,7 @@ http://www.biology.arizona.edu/
 ###Protocol
 1. Isolate and purify RNA
 1. Assess the purity and yield of RNA
-2. Fragmentation and cDNA synthesis
+2. Fragmentation and cDNA synthesis (it is also possible to fragment cDNA instead of RNA, though most protocols call for fragmentation of RNA)
 3. Amplification and ligation of adapters
 4. Sequencing
 5. Data Analysis (such as quality control, read alignment to a reference genome, transcript quantification, differential expression analysis, etc.)
