@@ -5,7 +5,13 @@
 
 http://www.biology.arizona.edu/
 ##RNA-Seq
-Definition, objectives
+-High-throughput sequencing of RNA
+
+-Objectives:
+* _de novo_ transcriptome assembly
+* differential gene expression analysis
+* characterize alternative splicing
+
 
 ###Protocol
 1. Purify RNA
