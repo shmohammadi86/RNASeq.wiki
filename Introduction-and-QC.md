@@ -27,7 +27,6 @@ http://www.biology.arizona.edu/
 
 http://cmb.molgen.mpg.de/2ndGenerationSequencing/Solas/RNA-seq.html
 
-##Generic Data Analysis Pipeline for RNA-Seq 
 
 # Quality control of RNA-Seq reads
 
