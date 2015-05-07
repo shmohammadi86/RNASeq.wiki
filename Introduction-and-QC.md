@@ -22,6 +22,7 @@ http://www.biology.arizona.edu/
 4. Sequencing
 5. Data Analysis (such as quality control, read alignment to a reference genome, transcript quantification, differential expression analysis, etc.)
 
+
 ![](http://cmb.molgen.mpg.de/2ndGenerationSequencing/Solas/images/RNA-Seq.gif)
 
 http://cmb.molgen.mpg.de/2ndGenerationSequencing/Solas/RNA-seq.html
