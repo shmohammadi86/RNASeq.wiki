@@ -32,6 +32,17 @@ http://cmb.molgen.mpg.de/2ndGenerationSequencing/Solas/RNA-seq.html
 # Quality control of RNA-Seq reads
 
 ##FastQ Format
+* A text-based format used for storing sequence data along with quality scores.
+* Consists of 4 lines per sequence
+
+  1.  '@' character, followed by sequence ID and possibly a sequence description
+
+  2.  Nucleotide sequence
+
+  3.  '+' character, sometimes followed by sequence ID and description
+
+  4.  Quality values corresponding to each nucleotide in line 2, encoded in ASCII format
+
 
 ###Quality Scores
 
