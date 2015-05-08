@@ -61,7 +61,7 @@ HHGHHHHHGHEGGGFBHHHFFGD>BGEGGGHBHHHHHHHDBBB>>@3@@ABBCBEBABFBB@B@>=@########
 
 
 ###Quality Scores
-
+Quality (Phred) scores give the base-calling error probabilities
 ## Common problems and their sources
 
 ## Identifying the problems (FastQC)
@@ -83,9 +83,11 @@ fastqc -o f020_res_fastqc ~/RNASeq/datasets/QC_test/f010_raw_mirna.fastq
 
 
 Additional Tools to identify issues in RNA-Seq data:
-* FASTX-Toolkit (http://hannonlab.cshl.edu/fastx_toolkit/)
-* RSeQC (http://code.google.com/p/rseqc/)
-* htSeqTools (http://www.bioconductor.org/packages/2.9/bioc/html/htSeqTools.html)
-* RNA-SeQC (http://www.broadinstitute.org/cancer/cga/rna-seqc)
+
+
+* [FastX-Toolkit](http://hannonlab.cshl.edu/fastx_toolkit/)
+* [RSeQC](http://code.google.com/p/rseqc/)
+* [htSeqTools](http://www.bioconductor.org/packages/2.9/bioc/html/htSeqTools.html)
+* [RNA-SeQC](http://www.broadinstitute.org/cancer/cga/rna-seqc)
 
 ## Fixing problems (Trimmomatic)
