@@ -63,7 +63,7 @@ HHGHHHHHGHEGGGFBHHHFFGD>BGEGGGHBHHHHHHHDBBB>>@3@@ABBCBEBABFBB@B@>=@########
 ###Quality Scores
 Quality (Phred) scores give the base-calling error probabilities
 
-![equation](http://latex.codecogs.com/gif.latex?1%2Bsin%28mc%5E2%29%0D%0A)
+![equation](http://www.sciweavers.org/tex2img.php?eq=Q%20%3D%20-10log_1_0p&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0)
 
 ## Common problems and their sources
 
