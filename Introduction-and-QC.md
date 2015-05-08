@@ -69,6 +69,8 @@ Quality (Phred) scores give the base-calling error probabilities
 
 p = the probability of an erroneous base call
 
+http://en.wikipedia.org/wiki/FASTQ_format
+
 ## Common problems and their sources
 
 ## Identifying the problems (FastQC)
