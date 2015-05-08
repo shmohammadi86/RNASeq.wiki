@@ -73,6 +73,15 @@ http://en.wikipedia.org/wiki/FASTQ_format
 
 ## Common problems and their sources
 
+###Technical Variation 
+Technical variation in RNA-Seq experiments can come from many different sources, such as differences in RNA yield and quality, flow cell/lane effects, and library preparation batch effects.  To minimize effects of technical error, samples should be randomized, RNA carefully checked to determine quality, and samples should be diluted to equivalent concentrations.  
+
+###PCR Duplication Bias
+
+###Adapter Contamination
+
+###Poor Read Quality
+
 ## Identifying the problems (FastQC)
 FastQC provides a way to look at the quality of the dataset
 
