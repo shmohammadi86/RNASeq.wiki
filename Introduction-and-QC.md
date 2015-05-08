@@ -63,7 +63,11 @@ HHGHHHHHGHEGGGFBHHHFFGD>BGEGGGHBHHHHHHHDBBB>>@3@@ABBCBEBABFBB@B@>=@########
 ###Quality Scores
 Quality (Phred) scores give the base-calling error probabilities
 
-![equation](http://www.sciweavers.org/tex2img.php?eq=Q%20%3D%20-10log_1_0p&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0)
+![](http://upload.wikimedia.org/math/5/7/4/57446e5cfc3efb3788ec8fb7cc4f9f16.png)
+
+http://upload.wikimedia.org/math/9/b/8/9b81bbe1abc9e35158072bbe82130b9c.png
+
+p = the probability of an erroneous base call
 
 ## Common problems and their sources
 
