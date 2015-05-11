@@ -1,15 +1,25 @@
-# Expression quantification
+# Expression Quantification
+
+In this section we will ...
 
 ## Counting reads with summarizeOverlaps
 
-http://www.bioconductor.org/packages/release/bioc/vignettes/GenomicAlignments/inst/doc/summarizeOverlaps.pdf
+Reference: http://www.bioconductor.org/packages/release/bioc/vignettes/GenomicAlignments/inst/doc/summarizeOverlaps.pdf
 
-Reads mapped to a genome can be counted with summarizeOverlaps function in the GenomicRanges R package. Reads are counted only once; there is no double-counting. Different "modes" of counting are provided to resolve reads that overlap multiple features - "Union", "IntersectionStrict", and "IntersectionNotEmpty". The following figure illustrates the effect of these three modes.
+Reads mapped to a genome can be counted with summarizeOverlaps function in the GenomicRanges R package. Reads are counted only once; there is no double-counting. 
+
+Three "modes" of counting are provided to resolve reads that overlap multiple features:
+* "Union"
+* "IntersectionStrict"
+* "IntersectionNotEmpty"
+
+The following figure illustrates the effect of these three modes.
 
 ![](http://www-huber.embl.de/users/anders/HTSeq/doc/_images/count_modes.png)
 
 Features to be counted can be exons, transcripts, genes or any region of interest.
 
+----
 
 ## Making a counts matrix using HTSeq
 
