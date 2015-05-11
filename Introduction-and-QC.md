@@ -110,6 +110,8 @@ FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots pro
 
 [Example of FastQC report from bad data](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/bad_sequence_fastqc.html)
 
+![Test QC plot]( https://github.com/shmohammadi86/RNASeq/blob/master/archive/ngs-course.github.io-master/Course_Materials/quality_control/presentation/images/per_base_gc_content.png)
+
 Run this from scripts/QC folder: 
 
 ```
