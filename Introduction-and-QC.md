@@ -106,24 +106,30 @@ FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots pro
 
 Good Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/GoodPerBaseSeqQuality.png)
+
 Bad Quality Data:
+![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadPerBaseSeqQuality.png)
+
 * Per sequence quality scores - allows you to look at overall quality of the reads
 
 Good Quality Data:
+![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/GoodPerSequenceQualityScores.png)
 
 Bad Quality Data:
+![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadPerSequenceQualityScores.png)
+
 * Overrepresented sequences - allows you to look for adapter contamination
 
 Good Quality Data:
 
-Bad Quality Data:
+![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/GoodOverrepresentedSeqs.png)
 
+Bad Quality Data:
+![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadOverrepresentedSeqs.png)
 
 [Example of FastQC report from good data](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/good_sequence_short_fastqc.html#M1)
 
 [Example of FastQC report from bad data](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/bad_sequence_fastqc.html)
-
-![Test QC plot]( https://github.com/shmohammadi86/RNASeq/blob/master/archive/ngs-course.github.io-master/Course_Materials/quality_control/presentation/images/per_base_gc_content.png)
 
 Run this from scripts/QC folder: 
 
