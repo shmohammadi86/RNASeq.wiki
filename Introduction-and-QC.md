@@ -80,15 +80,17 @@ Technical variation in RNA-Seq experiments can come from many different sources,
 Adapters are used in NGS to allow for indexing/barcoding (allows for multiplexing), for PCR amplification of adapter-ligated DNA, and to allow DNA fragments to bind to the flow cell for sequencing.  Shorter DNA inserts can lead to sequencing of adapters.  This is especially common when sequencing small RNAs, in which the reads sequenced are longer than the RNAs, leading to the sequencing of parts of the adapters.
 To identify adapter contamination:
 * Look at the overrepresented sequences in FastQC
-* Use the command grep to search for adapters: search for adapters sequences as well as the reverse complements, complements, and reverse sequences.  Adapters may not be complete, so also search for the beginning as well as the end of these sequences.  Suggested adapter sequences are
-provided for TruSeq2 (as used in GAII machines) and TruSeq3 (as used by HiSeq and
-MiSeq machines), for both single-end and paired-end mode.
+* Use the command grep to search for adapters: search for adapters sequences as well as the reverse complements, complements, and reverse sequences.  Adapters may not be complete, so also search for the beginning as well as the end of these sequences.  TruSeq2 adapter sequences are generally used in GAII machines and TruSeq3 adapter sequences are used by HiSeq and
+MiSeq machines, however some researchers specify their own adapters.  
 
 Example using the TruSeq Universal Adapter:
 ```
 grep AATGATACGGCGACCACCGAGATCTACACTCTTTCCCTACACGACGCTCTTCCGATCT ~/RNASeq/datasets/BodyMap/adrenal_1.fastq | wc -l
 ```
 
+To address adapter contamination issues:
+* [cutadapt](http://journal.embnet.org/index.php/embnetjournal/article/view/200/479)
+* [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic)
 
 ###Poor Read Quality
 
