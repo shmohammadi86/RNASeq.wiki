@@ -55,21 +55,22 @@ eByg <- exonsBy(txdb, by="gene")
 
 Create list of .bam files to work with. 
 ```
-files <- c("treated1.bam", "untreated1.bam", "untreated2.bam")
-path <- "pathToBAMFiles"
-bamlst <- BamFileList(fls)
-
+bamdir <- "pathToBAMFiles"
+bamfiles  <- list.files(bamdir, ".bam$", full=TRUE)
+names(bamfiles) <- sub("\\..*", "", basename(bamfiles)) 
+fl = bamfiles[1]
+aln <- readGappedAlignments(fl)   
 ```
 
 Count reads mapping to genes. 
 ```
-genehits <- summarizeOverlaps(features=eByg, reads=bamlst, mode="Union")
+genehits <- summarizeOverlaps(features=eByg, reads=aln, mode="Union")
 counts <- assays(genehits)$counts
 ```
 
 ----
 
-## Making a counts matrix using HTSeq
+## Making a counts matrix using htseq-count
 
 ### Copied From the NGS workshop
 
