@@ -123,7 +123,7 @@ Additional Tools to identify issues in RNA-Seq data:
 
 #### Fixing problems (Trimmomatic)
 
-[Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) is a program that performs a variety of trimming and filtering procedures for single-end and paried-end data.  It requires Java to run, but is fast and user-friendly.
+[Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) is a program that performs a variety of trimming and filtering procedures for single-end and paried-end data.  It requires Java to run, but is fast and user-friendly.  Trimming occurs in the order which the steps are specified on the command line. Therefore, if trimming Illumina adapter sequences, put this at the front of the command (before LEADING).
 
 Run this from scripts/QC folder::
 ```
@@ -134,4 +134,11 @@ This will perform several operations on paired-end reads:
 * TRAILING:3 will remove trailing low quality or N bases (below quality 3)
 * SLIDINGWINDOW:4:20 will scan the read with a 4-base wide sliding window, cutting when the average quality per base drops below 20
 * MINLEN:30 will drop reads below the 30 bases long
+
+Additional options:
+* ILLUMINACLIP:<fastaWithAdaptersEtc>:<seed mismatches>:<palindrome clip threshold>:<simple clip threshold>
+fastaWithAdaptersEtc: specifies the path to a fasta file containing all the adapters, PCR sequences etc.  
+seedMismatches: specifies the maximum mismatch count which will still allow a full match to be performed
+palindromeClipThreshold: specifies how accurate the match between the two 'adapter ligated' reads must be for PE palindrome read alignment.
+simpleClipThreshold: specifies how accurate the match between any adapter etc. sequence must be against a read.
 
