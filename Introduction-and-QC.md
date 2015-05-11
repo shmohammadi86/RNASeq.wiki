@@ -61,7 +61,7 @@ HHGHHHHHGHEGGGFBHHHFFGD>BGEGGGHBHHHHHHHDBBB>>@3@@ABBCBEBABFBB@B@>=@########
 
 
 ###Quality Scores
-Quality (Phred) scores give the base-calling error probabilities
+The Illumina sequencer records a quality score for the fluorescence of each base.  Quality (Phred) scores give the base-calling error probabilities
 
 ![](http://upload.wikimedia.org/math/5/7/4/57446e5cfc3efb3788ec8fb7cc4f9f16.png)
 
@@ -116,10 +116,11 @@ fastqc -o f020_res_fastqc ~/RNASeq/datasets/BodyMap/adrenal_1.fastq
 
 Additional Tools to identify issues in RNA-Seq data:
 
-
 * [FastX-Toolkit](http://hannonlab.cshl.edu/fastx_toolkit/)
 * [RSeQC](http://code.google.com/p/rseqc/)
 * [htSeqTools](http://www.bioconductor.org/packages/2.9/bioc/html/htSeqTools.html)
 * [RNA-SeQC](http://www.broadinstitute.org/cancer/cga/rna-seqc)
 
 #### Fixing problems (Trimmomatic)
+
+[Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) is a program that performs a variety of trimming and filtering procedures for single-end and paried-end data.  It requires Java to run, but is fast and user-friendly.
