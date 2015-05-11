@@ -101,17 +101,11 @@ Before alignment of reads to a reference and quantification of reads can begin, 
 
 FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced by FastQC are particularly useful for RNA-Seq datasets.  The plots I find most useful are:
 * Per base sequence quality - allows you to determine whether data should be trimmed
-
-Good Data:
-![](https://www.google.com/url?sa=i&rct=j&q=&esrc=s&source=images&cd=&ved=&url=http%3A%2F%2Fcell-innovation.nig.ac.jp%2Fwiki2%2Ftiki-index.php%3Fpage%3DP000000941&ei=NOdQVeXQEYSjyQTH-IGwDA&bvm=bv.92885102,d.aWw&psig=AFQjCNFZXK1bb2CA9QRIn_OrJJI9h9H0iA&ust=1431451828662977)
-
-Bad Data:
-
-![](http://rosalind.info/media/problems/bphr/bad_per_base.png)
-
 * Per sequence quality scores - allows you to look at overall quality of the reads
 * Overrepresented sequences - allows you to look for adapter contamination
+[Example of FastQC report from good data](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/good_sequence_short_fastqc.html#M1)
 
+[Example of FastQC report from bad data](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/bad_sequence_fastqc.html)
 
 Run this from scripts/QC folder: 
 
