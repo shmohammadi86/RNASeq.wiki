@@ -1,107 +1,88 @@
-# Differential analysis
+# Differential Expression Analysis
+
+In this section, we will perform differential expression analysis of RNA-seq expression profiles. 
+
+_Input:_ count matrix
+_Output:_ 
 
 ## edgeR
 
-``` R
-##edgeR_example.r
-##2014-12-09 dmontaner@cipf.es
-##We use edgeR to perform a differential gene expression analysis
-
-##' clean the working space
+Clean the working space, and load the library.
+``` 
 rm (list = ls ())
+library(edgeR)
+```
 
-##' load the library
-library (edgeR)
+Read in the count matrix file.
+```
+data <- read.delim("pnas_expression.txt", row.names=1, stringsAsFactors=FALSE)
+head(data)
+```
 
-##' prepare some variables
-myfiles <- c ("g041_case.count", "g042_case.count", "g043_case.count", "g044_cont.count", "g045_cont.count", "g046_cont.count")
-myclass <- c ("case", "case", "case", "cont", "cont", "cont")
-mylabel <- c ("case1", "case2", "case3", "cont1", "cont2", "cont3")
+Specify the groups.
+```
+grps <- c("A","A","B","B")
+```
 
-cbind (myfiles, myclass, mylabel)
+Put the counts and other information into a DGEList object to be passed to the `edgeR` functions.
+```
+data <- DGEList(counts=data, group=grps)
+dim(data)
+```
 
-datos <- readDGE (files = myfiles, group = myclass, labels = mylabel)
-class (datos)
-datos
-dim (datos)
+Filter out very lowly expressed tags, keeping genes that are expressed at a reasonable
+level in at least one treatment condition. Since the smallest group size is three, we keep
+genes that achieve at least one count per million (cpm) in at least three samples.
+```
+keep <- rowSums(cpm(data)>1) >= 3
+data <- data[keep,]
+dim(data)
+```
 
-##' Check that the counts are read properly:
-##' from the shell:
-##'    grep ENSG00000141959 g04*
-system ("grep ENSG00000141959 g04*")
+Recompute the library sizes.
+```
+data$samples$lib.size <- colSums(data$counts)
+```
 
-##' You can access to the full data matrix doing
-datos$counts
+Compute effective library sizes using TMM normalization.
+```
+data <-  calcNormFactors(data)
+data$samples
+```
 
-##'As you can see their are some undesirable rows at the end.
-tail (datos$counts)
+An MDS plots shows "distances" between the samples, in terms of biological coefficient of variation (BCV).
+```
+plotMDS(data)
+```
 
-##' We can exclude them
-malos <- grepl ("_", rownames (datos$counts), )
-table (malos)
-datos[malos,]
+The common dispersion estimates the overall BCV of the dataset, averaged over all genes.
+```
+data <- estimateCommonDisp(data, verbose=TRUE)
+```
 
-datos <- datos[!malos,]
-dim (datos)
+Now estimate gene-specific dispersions.
+```
+data <- estimateTagwiseDisp(data)
+```
 
-##' now the last rows have been removed
-tail (datos$counts)
+Compute exact genewise tests for differential expression between groups.
+```
+res <- exactTest (data)
+```
 
-
-##' We can compute counts per million
-cpms <- cpm (datos)
-summary (cpms)
-
-##' cpms are very small in this example dataset.
-##' We will not do it but generally,
-##' features with less than 1 read per million are excluded form the analysis.
-
-##' When gene lengths are available RPKMs can be computed using the function "rpkm"
-
-
-##' Now we can start computing differential expression.
-##' Fists we create a "DGEList" object:
-dgeL <- DGEList (counts = datos, group = datos$samples$group)
-dgeL
-class (dgeL)
-
-##' and compute normalization factors
-dgeN <-  calcNormFactors (dgeL)
-dgeN
-
-
-##' We can explore the "relationship" between the samples
-##' in a PCA wise plot
-plotMDS (dgeN)
-
-##' Now we will estimate dispersion 
-dgeD <- estimateCommonDisp (object = dgeN)
-dgeD
-dgeD <- estimateTagwiseDisp (object = dgeN)
-dgeD
-
-
-##' And finally we perform the statistical test
-res <- exactTest (dgeD)
-class (res)
-res
-
-##' You can find the most significant genes 
+Report the most significant genes. 
+```
 topTags (res)
+```
 
-
-##'Find out all significant genes
+Report all the significant genes. 
+```
 padj <- p.adjust (res$table$PValue, "BH")
 touse <- padj < 0.05
 table (touse)
 res[touse,]$table
-
-## What does it mean the sign of the logFC?
-
 ```
-## DESEQ2
 
-## CuffDiff
 Convert BAM files to SAM format
 --------------------------------------------------------------------------------
 
@@ -140,7 +121,6 @@ Now that the alignments are done we can use `cufdiff` to perform a differential 
 In this step the software will make use of the __GTF file__ `f005_chr21_genome_annotation.gtf`. 
 This file contains the annotation of the features (genes, transcripts, ...) of interest in our study. 
 
-
 Compare 2 samples:
 	
     cuffdiff -o f040_dif_exp_two f005_chr21_genome_annotation.gtf   f031_case.sam   f034_cont.sam
@@ -148,5 +128,4 @@ Compare 2 samples:
 Compare several samples:
 
     cuffdiff -o f040_dif_exp_several f005_chr21_genome_annotation.gtf   f031_case.sam,f032_case.sam,f033_case.sam   f034_cont.sam,f035_cont.sam,f036_cont.sam
-
 
