@@ -89,7 +89,7 @@ grep AATGATACGGCGACCACCGAGATCTACACTCTTTCCCTACACGACGCTCTTCCGATCT ~/RNASeq/dataset
 ```
 
 To address adapter contamination issues:
-* [cutadapt](http://journal.embnet.org/index.php/embnetjournal/article/view/200/479) 
+* [cutadapt](http://journal.embnet.org/index.php/embnetjournal/article/view/200/479) - a tool developed for removal of adapter contamination from NGS data.  Can also remove low quality ends of reads.
 * [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) - Trimmomatic performs a number of trimming and data pre-processing tasks.  Trimmomatic will be briefly covered below.
 
 Trimmomatic and cutadapt perform nearly identically in terms of sensitivity, however Trimmomatic is much faster.  For colorspace data, one must use cutadapt.
@@ -123,7 +123,7 @@ Additional Tools to identify issues in RNA-Seq data:
 
 * [FastX-Toolkit](http://hannonlab.cshl.edu/fastx_toolkit/) - A collection of tools for pre-processing and summarizing FASTA/FASTQ files; very fast.  Tools include a FASTQ to FASTA converter, tools to summarize quality data and nucleotide distribution, trimming capabilities, and a barcode splitter.
 * [RSeQC](http://code.google.com/p/rseqc/) - Tools to analyze RNA-Seq experiments in various ways: sequence quality, sequencing depth, strand specificity, GC bias, read distribution over the genome structure and coverage uniformity.  With the use of R, visualization of results can be performed by genome browsers like UCSC, IGB and IGV. 
-* [htSeqTools](http://www.bioconductor.org/packages/2.9/bioc/html/htSeqTools.html) - 
+* [htSeqTools](http://www.bioconductor.org/packages/2.9/bioc/html/htSeqTools.html) - Bioconductor package for preprocessing data. Allows for visualization of sample correlations, removal of over-amplification artifacts, visualization of coverage profiles, and to identify genomic regions with a large accumulation of reads.
 * [RNA-SeQC](http://www.broadinstitute.org/cancer/cga/rna-seqc) - Different from the other tools in that it provides a few kinds of quality control: read counts (such as duplicate reads, mapped reads and mapped unique reads, rRNA reads, transcript-annotated reads, strand specificity), coverage (like mean coverage, mean coefficient of variation, 5’/3’ coverage, gaps in coverage, GC bias) and expression correlation (the tool provides RPKM-based estimation of expression levels). 
 
 #### Fixing problems (Trimmomatic)
