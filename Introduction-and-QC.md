@@ -93,11 +93,11 @@ To address adapter contamination issues:
 * [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic)
 
 ###Poor Read Quality
-
+Before alignment of reads to a reference and quantification of reads can begin, we must remove poorly identified bases from our reads.    
 
 
 #### Identifying problems (FastQC)
-FastQC provides a way to look at the quality of the dataset
+[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) provides a way to look at the quality of the dataset.
 
 FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced by FastQC are particularly useful for RNA-Seq datasets.  The plots I find most useful are:
 * Per base sequence quality - allows you to determine whether data should be trimmed
