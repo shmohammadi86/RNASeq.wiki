@@ -103,6 +103,7 @@ FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots pro
 * Per base sequence quality - allows you to determine whether data should be trimmed
 * Per sequence quality scores - allows you to look at overall quality of the reads
 * Overrepresented sequences - allows you to look for adapter contamination
+
 [Example of FastQC report from good data](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/good_sequence_short_fastqc.html#M1)
 
 [Example of FastQC report from bad data](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/bad_sequence_fastqc.html)
