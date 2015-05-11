@@ -93,7 +93,7 @@ To address adapter contamination issues:
 * [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic)
 
 ###Poor Read Quality
-Before alignment of reads to a reference and quantification of reads can begin, we must remove poorly identified bases from our reads.    
+Before alignment of reads to a reference and quantification of reads can begin, we must remove poorly identified bases from our reads.  The base quality often drops towards the end of reads.  This is due to errors accumulating as sequencing by synthesis is performed along the length of the reads.  In sequencing by synthesis, many identical molecules are sequenced by synthesis at the same time in a step-wise, synchronous manner, and the 'average' signal is obtained for each cluster of identical molecules.    At each step in the process, error is possible and by the time one gets to the end of the reads desynchronization many times occurs, leading greater difficulty in identifying bases at the ends of the reads [(Fuller el al, 2009)](http://arep.med.harvard.edu/pdf/Fuller_09.pdf).
 
 
 #### Identifying problems (FastQC)
