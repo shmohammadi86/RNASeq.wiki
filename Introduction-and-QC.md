@@ -139,7 +139,7 @@ This will perform several operations on paired-end reads:
 * MINLEN:30 will drop reads below the 30 bases long
 
 Additional options:
-* ILLUMINACLIP: fastaWithAdaptersEtc:seed mismatches:<palindrome clip threshold>:<simple clip threshold>
+* ILLUMINACLIP: \<fastaWithAdaptersEtc\>:\<seed mismatches\>:\<palindrome clip threshold\>:\<simple clip threshold\>
 fastaWithAdaptersEtc: specifies the path to a fasta file containing all the adapters, PCR sequences etc.  
 seedMismatches: specifies the maximum mismatch count which will still allow a full match to be performed
 palindromeClipThreshold: specifies how accurate the match between the two 'adapter ligated' reads must be for PE palindrome read alignment.
