@@ -76,13 +76,25 @@ http://en.wikipedia.org/wiki/FASTQ_format
 ###Technical Variation 
 Technical variation in RNA-Seq experiments can come from many different sources, such as differences in RNA yield and quality, flow cell/lane effects, and library preparation batch effects.  To minimize effects of technical error, samples should be randomized, RNA carefully checked to determine quality, and samples should be diluted to equivalent concentrations.  Samples should be multiplexed and pooled in lanes, thus either all samples should be present in each lane.  If the experiment involves too many samples to do this, a blocked design should be used [(Auer and Doerge, 2010)](http://www.ncbi.nlm.nih.gov/pubmed/20439781).
 
-###PCR Duplication Bias
-
 ###Adapter Contamination
+Adapters are used in NGS to allow for indexing/barcoding (allows for multiplexing), for PCR amplification of adapter-ligated DNA, and to allow DNA fragments to bind to the flow cell for sequencing.  Shorter DNA inserts can lead to sequencing of adapters.  This is especially common when sequencing small RNAs, in which the reads sequenced are longer than the RNAs, leading to the sequencing of parts of the adapters.
+To identify adapter contamination:
+* Look at the overrepresented sequences in FastQC
+* Use the command grep to search for adapters: search for adapters sequences as well as the reverse complements, complements, and reverse sequences.  Adapters may not be complete, so also search for the beginning as well as the end of these sequences.  Suggested adapter sequences are
+provided for TruSeq2 (as used in GAII machines) and TruSeq3 (as used by HiSeq and
+MiSeq machines), for both single-end and paired-end mode.
+
+Example using the TruSeq Universal Adapter:
+```
+grep AATGATACGGCGACCACCGAGATCTACACTCTTTCCCTACACGACGCTCTTCCGATCT ~/RNASeq/datasets/BodyMap/adrenal_1.fastq | wc -l
+```
+
 
 ###Poor Read Quality
 
-## Identifying the problems (FastQC)
+
+
+#### Identifying problems (FastQC)
 FastQC provides a way to look at the quality of the dataset
 
 FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced by FastQC are particularly useful for RNA-Seq datasets.  The plots I find most useful are:
@@ -94,7 +106,7 @@ FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots pro
 Run this from scripts/QC folder: 
 
 ```
-fastqc -o f020_res_fastqc ~/RNASeq/datasets/QC_test/f010_raw_mirna.fastq
+fastqc -o f020_res_fastqc ~/RNASeq/datasets/BodyMap/adrenal_1.fastq
 ````
 
 
@@ -108,4 +120,4 @@ Additional Tools to identify issues in RNA-Seq data:
 * [htSeqTools](http://www.bioconductor.org/packages/2.9/bioc/html/htSeqTools.html)
 * [RNA-SeQC](http://www.broadinstitute.org/cancer/cga/rna-seqc)
 
-## Fixing problems (Trimmomatic)
+#### Fixing problems (Trimmomatic)
