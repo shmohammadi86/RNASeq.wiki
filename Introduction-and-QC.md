@@ -144,7 +144,7 @@ fastaWithAdaptersEtc: specifies the path to a fasta file containing all the adap
 seedMismatches: specifies the maximum mismatch count which will still allow a full match to be performed
 palindromeClipThreshold: specifies how accurate the match between the two 'adapter ligated' reads must be for PE palindrome read alignment.
 simpleClipThreshold: specifies how accurate the match between any adapter etc. sequence must be against a read.
-* CROP:<length>
+* CROP:\<length\>
 length: The number of bases to keep, from the start of the read.
-* HEADCROP:<length>
+* HEADCROP:\<length\>
 length: The number of bases to remove from the start of the read.
