@@ -1,12 +1,18 @@
 # Expression Quantification
 
-In this section we will ...
+In this section we will blah blah balh. 
+
+_Input:_ sorted .bam files
+
+_Outputs:_ count matrix, RPKM (reads per kilobase per million) values, FPKM (fragments per kilobase per million) values
 
 ## Counting reads with summarizeOverlaps
 
-Reference: http://www.bioconductor.org/packages/release/bioc/vignettes/GenomicAlignments/inst/doc/summarizeOverlaps.pdf
+[Reference](http://www.bioconductor.org/packages/release/bioc/vignettes/GenomicAlignments/inst/doc/summarizeOverlaps.pdf)
 
-Reads mapped to a genome can be counted with summarizeOverlaps function in the GenomicRanges R package. Reads are counted only once; there is no double-counting. 
+Reads mapped to a genome can be counted with `summarizeOverlaps` function in the GenomicRanges R package. Reads are counted only once; there is no double-counting. 
+
+### Counting modes
 
 Three "modes" of counting are provided to resolve reads that overlap multiple features:
 * "Union"
@@ -17,7 +23,49 @@ The following figure illustrates the effect of these three modes.
 
 ![](http://www-huber.embl.de/users/anders/HTSeq/doc/_images/count_modes.png)
 
-Features to be counted can be exons, transcripts, genes or any region of interest.
+### Workflow
+
+Load `GenomicFeatures` package, which contains genomic locations of desired features (transcripts, exons, genes, etc.). Extract transcript database information from GTF file. 
+```
+source("http://bioconductor.org/biocLite.R")
+biocLite("GenomicFeatures")
+library(GenomicFeatures)
+txdb <- makeTxDbFromGFF(file="file.gtf", format="gtf")
+```
+
+Another way to extract the transcript database information, using a TxDb package specific to the organism. 
+```
+source("http://bioconductor.org/biocLite.R")
+biocLite("TxDb.Mmusculus.UCSC.mm9.knownGene")
+library(TxDb.Mmusculus.UCSC.mm9.knownGene)
+txdb <- TxDb.Hsapiens.UCSC.hg19.knownGene
+```
+
+Load `GenomicRanges` package for read-counting using the `summarizeOverlaps` function. 
+```
+source("http://bioconductor.org/biocLite.R")
+biocLite("GenomicRanges")
+library(GenomicRanges)
+```
+
+Define the features, which can be exons, transcripts, genes or any region of interest. In this case, our features are genes.  
+```
+eByg <- exonsBy(txdb, by="gene")
+```
+
+Create list of .bam files to work with. 
+```
+files <- c("treated1.bam", "untreated1.bam", "untreated2.bam")
+path <- "pathToBAMFiles"
+bamlst <- BamFileList(fls)
+
+```
+
+Count reads mapping to genes. 
+```
+genehits <- summarizeOverlaps(features=eByg, reads=bamlst, mode="Union")
+counts <- assays(genehits)$counts
+```
 
 ----
 
