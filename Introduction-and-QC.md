@@ -130,8 +130,8 @@ Run this from scripts/QC folder::
 java -jar trimmomatic-0.33.jar PE ~/RNASeq/datasets/BodyMap/adrenal_1.fastq ~/RNASeq/datasets/BodyMap/adrenal_2.fastq adrenal_1_paired.fq.gz adrenal_1_unpaired.fq.gz adrenal_2_paired.fq.gz adrenal_2_unpaired.fq.gz  LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:30
 ```
 This will perform several operations on paired-end reads:
-* Remove leading low quality or N bases (below quality 3)
-* Remove trailing low quality or N bases (below quality 3)
-* Scan the read with a 4-base wide sliding window, cutting when the average quality per base drops below 20
-* Drop reads below the 3o bases long
+* LEADING:3 will remove leading low quality or N bases (below quality 3)
+* TRAILING:3 will remove trailing low quality or N bases (below quality 3)
+* SLIDINGWINDOW:4:20 will scan the read with a 4-base wide sliding window, cutting when the average quality per base drops below 20
+* MINLEN:30 will drop reads below the 30 bases long
 
