@@ -1,9 +1,8 @@
 # Expression Quantification
 
-Reads per kilobase per million mapped reads (RPKM) corrects for the two most obvious
-factors affecting the raw number of reads per gene, transcript:
-    1. The total number of reads produced (library size)
-    2. Length of genomic features
+In this section we will use the aligned reads in the sorted *bam* format from [previous module](../Alignment-of-RNA-reads-to-the-reference-genome) and count the number of reads that are mapped to annotated genomic features. These counts are affected by a number of factors that need to be taken care of before reporting an absolute expression value. Reads per kilobase per million mapped reads (RPKM), or FPKM for paired-end reads, is one such method which corrects for the two most obvious factors affecting the raw number of reads per gene, transcript:
+   1. The total number of reads produced (library size)
+   2. Length of genomic features
 
 However, it does not account for other sources of bias, such as:
    1. Between sample normalization issue
@@ -14,14 +13,7 @@ However, it does not account for other sources of bias, such as:
 
 Another key challenge is the repetitive regions of the genome. It is also noteworthy that when the final goal is to perform differential analysis, raw counts should **not** be transformed into RPKM/FPKM values as this will decrease the power of statistical methods.
 
-
-
-## Drafts
-In this section we will blah blah balh. 
-
-_Input:_ sorted .bam files
-
-_Outputs:_ count matrix, RPKM (reads per kilobase per million) values, FPKM (fragments per kilobase per million) values
+Finally, we will cover a new method called **SCAN/UPC** which in addition to the factors considered in RPKM, it also corrects for the biases due to GC content. Moreover, it fits a Gaussian mixture model and transforms expression values into expression probabilities in each sample, which are more appropriate for further analysis.
 
 
 ## Count reads overlapping with annotation features of interest
@@ -30,9 +22,8 @@ _Outputs:_ count matrix, RPKM (reads per kilobase per million) values, FPKM (fra
 There are three main ways to count the overlap of reads with genomic features:
 
 1. Write simple bash scripts to use **htseq-count** in the [HTSeq](http://www-huber.embl.de/HTSeq/doc/overview.html) Python package.
-2. Write and R script using the **summarizeOverlaps** function in the [GenomicRanges](http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package.
-3. Use the cufflinks within the Tuxedo pipeline
-
+2. Use the cufflinks within the Tuxedo pipeline
+3. Write and R script using the **summarizeOverlaps** function in the [GenomicRanges](http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package.
 ### Counting reads with HTSeq
 ---------------------------------------------------------------------------
 
@@ -107,6 +98,29 @@ sed ‘967,971d’ < counts_matrix.txt > counts_matrix_final.txt
 ```
 
 
+### Counting reads using Tuxedo pipeline (CuffQuant/CuffNorm)
+-------------------------------------------------------------
+
+![Tuxedo pipeline](http://cole-trapnell-lab.github.io/cufflinks/images/tuxedo_workflow.png)
+
+Output table format:
+
+Column | Column name | Example | Description
+--- | --- | --- | --- 
+1 | Tested id |  XLOC_000001 | A unique identifier describing the transcipt, gene, primary transcript, or CDS being tested
+2 | gene id |  XLOC_000001 | A unique identifier describing the transcipt, gene, primary transcript, or CDS being tested
+3 | gene | Lypla1 | The gene_name(s) or gene_id(s) being tested
+4 | locus | chr1:4797771-4835363 | Genomic coordinates for easy browsing to the genes or transcripts being tested.
+5 | sample 1 | Liver | Label (or number if no labels provided) of the first sample being tested 
+6 | sample 2 | Brain | Label (or number if no labels provided) of the second sample being tested
+7 | Test status | NOTEST | Can be one of OK (test successful), NOTEST (not enough alignments for testing), LOWDATA (too complex or shallowly sequenced), HIDATA (too many fragments in locus), or FAIL, when an ill-conditioned covariance matrix or other numerical exception prevents testing. 
+8 | FPKMx | 8.01089 | FPKM of the gene in sample x
+9 | FPKMy | 8.551545 | FPKM of the gene in sample y 
+10 | log2(y/x) | 0.06531 | The (base 2) log of the fold change y/x
+11 | test stat | 0.860902 |The value of the test statistic used to compute significance of the observed change in FPKM 
+12 | p value | 0.389292 | The uncorrected p-value of the test statistic
+13 | q value | 0.985216 | The FDR-adjusted p-value of the test statistic 14 significant no Can be either "yes" or "no", depending on whether p is greater then the FDR after Benjamini-Hochberg correction for multiple-testing
+
 
 
 ### Counting reads with summarizeOverlaps
@@ -177,32 +191,6 @@ counts <- assays(genehits)$counts
 
 ----
 
-
-
-
-
-### Counting reads using Tuxedo pipeline (CuffQuant/CuffNorm)
--------------------------------------------------------------
-
-![Tuxedo pipeline](http://cole-trapnell-lab.github.io/cufflinks/images/tuxedo_workflow.png)
-
-Output table format:
-
-Column | Column name | Example | Description
---- | --- | --- | --- 
-1 | Tested id |  XLOC_000001 | A unique identifier describing the transcipt, gene, primary transcript, or CDS being tested
-2 | gene id |  XLOC_000001 | A unique identifier describing the transcipt, gene, primary transcript, or CDS being tested
-3 | gene | Lypla1 | The gene_name(s) or gene_id(s) being tested
-4 | locus | chr1:4797771-4835363 | Genomic coordinates for easy browsing to the genes or transcripts being tested.
-5 | sample 1 | Liver | Label (or number if no labels provided) of the first sample being tested 
-6 | sample 2 | Brain | Label (or number if no labels provided) of the second sample being tested
-7 | Test status | NOTEST | Can be one of OK (test successful), NOTEST (not enough alignments for testing), LOWDATA (too complex or shallowly sequenced), HIDATA (too many fragments in locus), or FAIL, when an ill-conditioned covariance matrix or other numerical exception prevents testing. 
-8 | FPKMx | 8.01089 | FPKM of the gene in sample x
-9 | FPKMy | 8.551545 | FPKM of the gene in sample y 
-10 | log2(y/x) | 0.06531 | The (base 2) log of the fold change y/x
-11 | test stat | 0.860902 |The value of the test statistic used to compute significance of the observed change in FPKM 
-12 | p value | 0.389292 | The uncorrected p-value of the test statistic
-13 | q value | 0.985216 | The FDR-adjusted p-value of the test statistic 14 significant no Can be either "yes" or "no", depending on whether p is greater then the FDR after Benjamini-Hochberg correction for multiple-testing
 
 
 
