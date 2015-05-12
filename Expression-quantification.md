@@ -22,8 +22,9 @@ Finally, we will cover a new method called **SCAN/UPC** which in addition to the
 There are three main ways to count the overlap of reads with genomic features:
 
 1. Write simple bash scripts to use **htseq-count** in the [HTSeq](http://www-huber.embl.de/HTSeq/doc/overview.html) Python package.
-2. Use the cufflinks within the Tuxedo pipeline
+2. Use the [cufflinks](http://cole-trapnell-lab.github.io/cufflinks/) within the Tuxedo pipeline
 3. Write and R script using the **summarizeOverlaps** function in the [GenomicRanges](http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package.
+
 ### Counting reads with HTSeq
 ---------------------------------------------------------------------------
 
