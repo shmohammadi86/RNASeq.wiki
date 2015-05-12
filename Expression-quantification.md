@@ -213,7 +213,7 @@ Column | Column name | Example | Description
 1 | Tested id |  XLOC_000001 | A unique identifier describing the transcipt, gene, primary transcript, or CDS being tested
 2 | gene id |  XLOC_000001 | A unique identifier describing the transcipt, gene, primary transcript, or CDS being tested
 3 | gene | Lypla1 | The gene_name(s) or gene_id(s) being tested
-4 locus chr1:4797771-4835363 Genomic coordinates for easy browsing to the genes or transcripts being tested.
+4 | locus | chr1:4797771-4835363 | Genomic coordinates for easy browsing to the genes or transcripts being tested.
 5 | sample 1 | Liver | Label (or number if no labels provided) of the first sample being tested 
 6 | sample 2 | Brain | Label (or number if no labels provided) of the second sample being tested
 7 | Test status | NOTEST | Can be one of OK (test successful), NOTEST (not enough alignments for testing), LOWDATA (too complex or shallowly sequenced), HIDATA (too many fragments in locus), or FAIL, when an ill-conditioned covariance matrix or other numerical exception prevents testing. 
