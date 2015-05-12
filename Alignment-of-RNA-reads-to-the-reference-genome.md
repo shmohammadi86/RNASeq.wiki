@@ -287,19 +287,3 @@ for i in {4..6}; do
     samtools index bam_sorted_indexed/g03$i\_cont_sorted_n.bam;
 done
 ```
-
-
-
-
-And index them (this step is needed by the IGV)
-
-    samtools index g031_case_sorted.bam
-    samtools index g032_case_sorted.bam
-    samtools index g033_case_sorted.bam
-
-    samtools index g034_cont_sorted.bam
-    samtools index g035_cont_sorted.bam
-    samtools index g036_cont_sorted.bam
-
-
-Now we can use [htseq-count] to compute read counts for each sample at __gene_ level
