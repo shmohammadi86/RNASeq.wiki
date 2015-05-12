@@ -1,18 +1,102 @@
 # Expression Quantification
 
+## Drafts
 In this section we will blah blah balh. 
 
 _Input:_ sorted .bam files
 
 _Outputs:_ count matrix, RPKM (reads per kilobase per million) values, FPKM (fragments per kilobase per million) values
 
-## Counting reads with summarizeOverlaps
 
-[Reference](http://www.bioconductor.org/packages/release/bioc/vignettes/GenomicAlignments/inst/doc/summarizeOverlaps.pdf)
+## Count reads overlapping with annotation features of interest
 
-Reads mapped to a genome can be counted with `summarizeOverlaps` function in the GenomicRanges R package. Reads are counted only once; there is no double-counting. 
 
-### Counting modes
+There are three main ways to count the overlap of reads with genomic features:
+1. Write simple bash scripts to use **htseq-count** in the [HTSeq](http://www-huber.embl.de/HTSeq/doc/overview.html) Python package.
+2. Write and R script using the **summarizeOverlaps** function in the [GenomicRanges](http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package.
+3. Use the cufflinks within the Tuxedo pipeline
+
+### Counting reads with HTSeq
+---------------------------------------------------------------------------
+
+#### Copied From the NGS workshop
+
+    htseq-count --format=bam --stranded=no --type=gene g031_case_sorted_n.bam f005_chr21_genome_annotation.gtf > h041_case.count
+	htseq-count --format=bam --stranded=no --type=gene g032_case_sorted_n.bam f005_chr21_genome_annotation.gtf > h042_case.count
+    htseq-count --format=bam --stranded=no --type=gene g033_case_sorted_n.bam f005_chr21_genome_annotation.gtf > h043_case.count
+
+    htseq-count --format=bam --stranded=no --type=gene g034_cont_sorted_n.bam f005_chr21_genome_annotation.gtf > h044_cont.count
+    htseq-count --format=bam --stranded=no --type=gene g035_cont_sorted_n.bam f005_chr21_genome_annotation.gtf > h045_cont.count
+    htseq-count --format=bam --stranded=no --type=gene g036_cont_sorted_n.bam f005_chr21_genome_annotation.gtf > h046_cont.count
+
+or at __exon__ level (the default setting)
+
+    htseq-count --format=bam --stranded=no --type=exon g031_case_sorted_n.bam f005_chr21_genome_annotation.gtf > g041_case.count
+	htseq-count --format=bam --stranded=no --type=exon g032_case_sorted_n.bam f005_chr21_genome_annotation.gtf > g042_case.count
+    htseq-count --format=bam --stranded=no --type=exon g033_case_sorted_n.bam f005_chr21_genome_annotation.gtf > g043_case.count
+
+    htseq-count --format=bam --stranded=no --type=exon g034_cont_sorted_n.bam f005_chr21_genome_annotation.gtf > g044_cont.count
+    htseq-count --format=bam --stranded=no --type=exon g035_cont_sorted_n.bam f005_chr21_genome_annotation.gtf > g045_cont.count
+    htseq-count --format=bam --stranded=no --type=exon g036_cont_sorted_n.bam f005_chr21_genome_annotation.gtf > g046_cont.count
+
+
+Observe the structure of the "count" files. 
+
+    head h041_case.count 
+    tail h041_case.count 
+
+Compare the __gene__ and the __exon__ level computations.
+
+    head h041_case.count
+    head g041_case.count 
+
+
+Can you find a way to report counts at _exon_ level? (read the help of `htseq-count`)
+  <!-- htseq-count --format=bam --stranded=no --type=exon --idattr=exon_id g031_case_sorted_n.bam f005_chr21_genome_annotation.gtf | head -->
+
+
+After sorting bam files by name, you can count using HTSeq:
+
+```
+htseq-count -q -m union -s no -t exon -i gene_id t21rep1.sam Mus_chr19.gtf > t21rep1.counts
+```
+
+Show to make sure it's okay:
+
+```
+head –n 30 t21rep1.counts
+tail –n 10 t21rep1.counts
+```
+
+The following commands generate the combined matrix
+
+```
+echo -e "Genes\tt7r1\tt7r2\tt7r3\tt21r1\tt21r2\tt21r3" > matrix.part1
+paste t7rep*.counts t21rep*.counts > matrix.part2 cut -f 1,2,4,6,8,10,12 matrix.part2 > matrix.part3 cat matrix.part1 matrix.part3 > counts_matrix.txt
+```
+
+The complete matrix is counts_matrix.txt 
+
+```
+head counts_matrix.txt // View the top of the matrix wc –l counts_matrix.txt
+```
+
+Count number of lines in file.971 lines are present
+
+Remove last 5 lines of HTSeq statistics information from the file
+
+```
+sed ‘967,971d’ < counts_matrix.txt > counts_matrix_final.txt
+```
+
+
+
+
+### Counting reads with summarizeOverlaps
+---------------------------------------------------------------------------
+#### Counting modes
+
+** Should we move this to a higher-level? Does it apply to all methods and helps in assessing their differences? **
 
 Three "modes" of counting are provided to resolve reads that overlap multiple features:
 * "Union"
@@ -23,7 +107,13 @@ The following figure illustrates the effect of these three modes.
 
 ![](http://www-huber.embl.de/users/anders/HTSeq/doc/_images/count_modes.png)
 
-### Workflow
+http://www.bioconductor.org/packages/release/bioc/vignettes/GenomicAlignments/inst/doc/summarizeOverlaps.pdf
+[Reference](http://www.bioconductor.org/packages/release/bioc/vignettes/GenomicAlignments/inst/doc/summarizeOverlaps.pdf)
+
+Reads mapped to a genome can be counted with `summarizeOverlaps` function in the GenomicRanges R package. Reads are counted only once; there is no double-counting. 
+
+
+#### Workflow
 
 Load `GenomicFeatures` package, which contains genomic locations of desired features (transcripts, exons, genes, etc.). Extract transcript database information from GTF file. 
 ```
@@ -70,95 +160,7 @@ counts <- assays(genehits)$counts
 
 ----
 
-## Making a counts matrix using htseq-count
 
-### Copied From the NGS workshop
-
-    htseq-count --format=bam --stranded=no --type=gene g031_case_sorted_n.bam f005_chr21_genome_annotation.gtf > h041_case.count
-	htseq-count --format=bam --stranded=no --type=gene g032_case_sorted_n.bam f005_chr21_genome_annotation.gtf > h042_case.count
-    htseq-count --format=bam --stranded=no --type=gene g033_case_sorted_n.bam f005_chr21_genome_annotation.gtf > h043_case.count
-
-    htseq-count --format=bam --stranded=no --type=gene g034_cont_sorted_n.bam f005_chr21_genome_annotation.gtf > h044_cont.count
-    htseq-count --format=bam --stranded=no --type=gene g035_cont_sorted_n.bam f005_chr21_genome_annotation.gtf > h045_cont.count
-    htseq-count --format=bam --stranded=no --type=gene g036_cont_sorted_n.bam f005_chr21_genome_annotation.gtf > h046_cont.count
-
-or at __exon__ level (the default setting)
-
-    htseq-count --format=bam --stranded=no --type=exon g031_case_sorted_n.bam f005_chr21_genome_annotation.gtf > g041_case.count
-	htseq-count --format=bam --stranded=no --type=exon g032_case_sorted_n.bam f005_chr21_genome_annotation.gtf > g042_case.count
-    htseq-count --format=bam --stranded=no --type=exon g033_case_sorted_n.bam f005_chr21_genome_annotation.gtf > g043_case.count
-
-    htseq-count --format=bam --stranded=no --type=exon g034_cont_sorted_n.bam f005_chr21_genome_annotation.gtf > g044_cont.count
-    htseq-count --format=bam --stranded=no --type=exon g035_cont_sorted_n.bam f005_chr21_genome_annotation.gtf > g045_cont.count
-    htseq-count --format=bam --stranded=no --type=exon g036_cont_sorted_n.bam f005_chr21_genome_annotation.gtf > g046_cont.count
-
-
-Observe the structure of the "count" files. 
-
-    head h041_case.count 
-    tail h041_case.count 
-
-Compare the __gene__ and the __exon__ level computations.
-
-    head h041_case.count
-    head g041_case.count 
-
-Use [IGV] to visualize the alignments and explore how the the number of counts is computed.
-(remember to load the BAM files sorted by chromosome position in the IGV)
-
-Explore the gene "ENSG00000141959" in sample "1_case" for instance.
-
-- Which is the count number assigned to this gene by `htseq-count` at a _gene_ level?
-- And at a _exon_ level?
-- Why are there this differences? (expand the GTF track to see the different transcripts and exons)
-- How are paired reads accounted for?
-- in both cases, _gene_ or _exon_ level, counts are reported at __gene__ level.
-  Can you find a way to report counts at _exon_ level? (read the help of `htseq-count`)
-  <!-- htseq-count --format=bam --stranded=no --type=exon --idattr=exon_id g031_case_sorted_n.bam f005_chr21_genome_annotation.gtf | head -->
-
-### Sort the bam files
-
-```
-./tools/samtools/samtools-1.2/samtools sort -n ./datasets/intermediateFiles/tophat/t21rep1/t21rep1.bam t21rep1_sorted
-./tools/samtools/samtools-1.2/samtools sort -n ./datasets/intermediateFiles/tophat/t21rep2/t21rep2.bam t21rep2_sorted
-./tools/samtools/samtools-1.2/samtools sort -n ./datasets/intermediateFiles/tophat/t21rep3/t21rep3.bam t21rep3_sorted
-./tools/samtools/samtools-1.2/samtools sort -n ./datasets/intermediateFiles/tophat/t7rep1/t7rep1.bam t7rep1_sorted
-./tools/samtools/samtools-1.2/samtools sort -n ./datasets/intermediateFiles/tophat/t7rep2/t7rep2.bam t7rep2_sorted
-./tools/samtools/samtools-1.2/samtools sort -n ./datasets/intermediateFiles/tophat/t7rep3/t7rep3.bam t7rep3_sorted
-```
-Now count using HTSeq:
-
-```
-htseq-count -q -m union -s no -t exon -i gene_id t21rep1.sam Mus_chr19.gtf > t21rep1.counts
-```
-
-Show to make sure it's okay:
-
-```
-head –n 30 t21rep1.counts
-tail –n 10 t21rep1.counts
-```
-
-The following commands generate the combined matrix
-
-```
-echo -e "Genes\tt7r1\tt7r2\tt7r3\tt21r1\tt21r2\tt21r3" > matrix.part1
-paste t7rep*.counts t21rep*.counts > matrix.part2 cut -f 1,2,4,6,8,10,12 matrix.part2 > matrix.part3 cat matrix.part1 matrix.part3 > counts_matrix.txt
-```
-
-The complete matrix is counts_matrix.txt 
-
-```
-head counts_matrix.txt // View the top of the matrix wc –l counts_matrix.txt
-```
-
-Count number of lines in file.971 lines are present
-
-Remove last 5 lines of HTSeq statistics information from the file
-
-```
-sed ‘967,971d’ < counts_matrix.txt > counts_matrix_final.txt
-```
 
 ## Normalizing counts to report FPKM/ RPKM
 
@@ -204,9 +206,11 @@ library(SCAN.UPC)
 p_vec = UPC_RNASeq("ReadCounts.txt", "Annotation.txt") 
 ```
 
-## CuffQuant/CuffNorm
+## ### Counting reads using Tuxedo pipeline (CuffQuant/CuffNorm)
 
 ![Tuxedo pipeline](http://cole-trapnell-lab.github.io/cufflinks/images/tuxedo_workflow.png)
+
+Output table format:
 
 Column | Column name | Example | Description
 --- | --- | --- | --- 
