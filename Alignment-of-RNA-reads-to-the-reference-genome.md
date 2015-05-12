@@ -186,7 +186,7 @@ samtools flagstat tophat/f021_case_tophat_out/accepted_hits.bam
 
 Resulting in:
 
-'''
+```
 13294 + 0 in total (QC-passed reads + QC-failed reads)
 134 + 0 secondary
 0 + 0 supplementary
