@@ -1,5 +1,21 @@
 # Expression Quantification
 
+Reads per kilobase per million mapped reads (RPKM) corrects for the two most obvious
+factors affecting the raw number of reads per gene, transcript:
+    1. The total number of reads produced (library size)
+    2. Length of genomic features
+
+However, it does not account for other sources of bias, such as:
+   1. Between sample normalization issue
+   2. Variations in transcript length distribution in the sample
+   3. Coverage dependence on local sequence due to GC content
+   4. Priming and other experimental biases
+   5. Variability in mappability of different regions
+
+Another key challenge is the repetitive regions of the genome. It is also noteworthy that when the final goal is to perform differential analysis, raw counts should **not** be transformed into RPKM/FPKM values as this will decrease the power of statistical methods.
+
+
+
 ## Drafts
 In this section we will blah blah balh. 
 
@@ -12,6 +28,7 @@ _Outputs:_ count matrix, RPKM (reads per kilobase per million) values, FPKM (fra
 
 
 There are three main ways to count the overlap of reads with genomic features:
+
 1. Write simple bash scripts to use **htseq-count** in the [HTSeq](http://www-huber.embl.de/HTSeq/doc/overview.html) Python package.
 2. Write and R script using the **summarizeOverlaps** function in the [GenomicRanges](http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package.
 3. Use the cufflinks within the Tuxedo pipeline
@@ -162,24 +179,36 @@ counts <- assays(genehits)$counts
 
 
 
-## Normalizing counts to report FPKM/ RPKM
-
-> The popular reads per kilobase per million mapped reads (RPKM)
-measure takes care of normalizing for the two most obvious
-factors affecting the raw number of reads per gene, transcript,
-or exon: the total number of reads produced and
-their length [39]. The RPKM measure is simple and
-straightforward, but does not fully solve the betweensample
-normalization issue. More subtle biases, resulting
-from variations in transcript length distribution in the
-sample, coverage dependence on local sequence due to
-GC content, priming and other biases, and variability in
-mappability of different regions were detected
-
-http://www.cell.com/trends/genetics/pdf/S0168-9525(13)00089-9.pdf
 
 
-## Computing probability of expression in a given sample 
+### Counting reads using Tuxedo pipeline (CuffQuant/CuffNorm)
+-------------------------------------------------------------
+
+![Tuxedo pipeline](http://cole-trapnell-lab.github.io/cufflinks/images/tuxedo_workflow.png)
+
+Output table format:
+
+Column | Column name | Example | Description
+--- | --- | --- | --- 
+1 | Tested id |  XLOC_000001 | A unique identifier describing the transcipt, gene, primary transcript, or CDS being tested
+2 | gene id |  XLOC_000001 | A unique identifier describing the transcipt, gene, primary transcript, or CDS being tested
+3 | gene | Lypla1 | The gene_name(s) or gene_id(s) being tested
+4 | locus | chr1:4797771-4835363 | Genomic coordinates for easy browsing to the genes or transcripts being tested.
+5 | sample 1 | Liver | Label (or number if no labels provided) of the first sample being tested 
+6 | sample 2 | Brain | Label (or number if no labels provided) of the second sample being tested
+7 | Test status | NOTEST | Can be one of OK (test successful), NOTEST (not enough alignments for testing), LOWDATA (too complex or shallowly sequenced), HIDATA (too many fragments in locus), or FAIL, when an ill-conditioned covariance matrix or other numerical exception prevents testing. 
+8 | FPKMx | 8.01089 | FPKM of the gene in sample x
+9 | FPKMy | 8.551545 | FPKM of the gene in sample y 
+10 | log2(y/x) | 0.06531 | The (base 2) log of the fold change y/x
+11 | test stat | 0.860902 |The value of the test statistic used to compute significance of the observed change in FPKM 
+12 | p value | 0.389292 | The uncorrected p-value of the test statistic
+13 | q value | 0.985216 | The FDR-adjusted p-value of the test statistic 14 significant no Can be either "yes" or "no", depending on whether p is greater then the FDR after Benjamini-Hochberg correction for multiple-testing
+
+
+
+## Going on step further: assigning probability of expression in a given sample 
+-------------------------------------------------------------------------------
+
 UPC_RNASeq can correct for the GC content and length of each genomic region. Users
 who wish to perform this correction must provide an annotation file. This tab-separated
 file should contain a row for each genomic region. The first column should contain
@@ -205,25 +234,3 @@ biocLite("SCAN.UPC")
 library(SCAN.UPC)
 p_vec = UPC_RNASeq("ReadCounts.txt", "Annotation.txt") 
 ```
-
-## ### Counting reads using Tuxedo pipeline (CuffQuant/CuffNorm)
-
-![Tuxedo pipeline](http://cole-trapnell-lab.github.io/cufflinks/images/tuxedo_workflow.png)
-
-Output table format:
-
-Column | Column name | Example | Description
---- | --- | --- | --- 
-1 | Tested id |  XLOC_000001 | A unique identifier describing the transcipt, gene, primary transcript, or CDS being tested
-2 | gene id |  XLOC_000001 | A unique identifier describing the transcipt, gene, primary transcript, or CDS being tested
-3 | gene | Lypla1 | The gene_name(s) or gene_id(s) being tested
-4 | locus | chr1:4797771-4835363 | Genomic coordinates for easy browsing to the genes or transcripts being tested.
-5 | sample 1 | Liver | Label (or number if no labels provided) of the first sample being tested 
-6 | sample 2 | Brain | Label (or number if no labels provided) of the second sample being tested
-7 | Test status | NOTEST | Can be one of OK (test successful), NOTEST (not enough alignments for testing), LOWDATA (too complex or shallowly sequenced), HIDATA (too many fragments in locus), or FAIL, when an ill-conditioned covariance matrix or other numerical exception prevents testing. 
-8 | FPKMx | 8.01089 | FPKM of the gene in sample x
-9 | FPKMy | 8.551545 | FPKM of the gene in sample y 
-10 | log2(y/x) | 0.06531 | The (base 2) log of the fold change y/x
-11 | test stat | 0.860902 |The value of the test statistic used to compute significance of the observed change in FPKM 
-12 | p value | 0.389292 | The uncorrected p-value of the test statistic
-13 | q value | 0.985216 | The FDR-adjusted p-value of the test statistic 14 significant no Can be either "yes" or "no", depending on whether p is greater then the FDR after Benjamini-Hochberg correction for multiple-testing
