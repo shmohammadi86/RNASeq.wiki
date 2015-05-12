@@ -57,12 +57,48 @@ The bowtie2-build command will read the FASTA file(s) given as the first argumen
 
 ## Aligning reads (tophat)
 
-### Checking raw FastQ files
+### Inspecting FastQ files
 
-### Aligning single-end reads
-To align in SE mode:
+All FastQ files for this dataset are stored in the *reads* sub-folder. The overall structure of FastQ file is as follows:
 
-    tophat2 -o alignments/tophat/rna_chr21_100_hq_se aligners/bowtie/index/Homo_sapiens.GRCh37.75.dna.chromosome.21.fa data/rna_chr21_100_hq_read1.fastq
+```
+# Counts the number of lines
+echo Count of lines: `wc -l reads/f011_case_read1.fastq`
+
+# show first 3 reads and their quality scores
+head -n 12 reads/f011_case_read1.fastq
+
+# show only the first 3 reads (no meta-data)
+head -n 12 reads/f011_case_read1.fastq | awk ' NR % 4 == 2 { print; }'
+ 
+# compute the average length of the reads
+awk ' NR % 4 == 2 { thislen=length($0); totlen+=thislen } END { printf("average read length: %d bases \n", 4*totlen/NR); }' reads/f011_case_read1.fastq
+```
+
+Output of 1st command:
+> Count of lines: 40000 reads/f011_case_read1.fastq
+
+Output of 2nd command:
+>@ENST00000286800_14324_14637_0_1_0_0_1:0:0_1:0:0_0/1
+AGGAAAAAAAAAAGGTCCATGCATGATTTTCATGCTATCTGCCACCGCCGATGAAACAAAACAGTCCTCTCGTTCAAAGGGATGGACACGTCTTACGTAG
++
+2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222
+@ENST00000286800_45430_45069_1_0_0_0_1:0:0_5:0:0_1/1
+CATATACTCTCAAGGGGAAGGCCAACTTGCTTCAGACTTGTTCATACACAGTGGGTGGTGGCTGCCCACATTAGCTAGACAAGCCCTGCACTAGGCTCAG
++
+2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222
+@ENST00000286800_1282_901_1_0_0_0_3:0:0_0:1:0_2/1
+CACTTGACAGAAACATAGGTTACACAACAATACAAGAATCACTACGCCAAACTCACCCTGCTCCAAGCTGACTCACCGGGAGCCTTTCTTCCCTAAGCTT
++
+2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222
+
+Output of 3rd command:
+> AGGAAAAAAAAAAGGTCCATGCATGATTTTCATGCTATCTGCCACCGCCGATGAAACAAAACAGTCCTCTCGTTCAAAGGGATGGACACGTCTTACGTAG
+CATATACTCTCAAGGGGAAGGCCAACTTGCTTCAGACTTGTTCATACACAGTGGGTGGTGGCTGCCCACATTAGCTAGACAAGCCCTGCACTAGGCTCAG
+CACTTGACAGAAACATAGGTTACACAACAATACAAGAATCACTACGCCAAACTCACCCTGCTCCAAGCTGACTCACCGGGAGCCTTTCTTCCCTAAGCTT
+
+Output of 4th command:
+> awk ' NR % 4 == 2 { thislen=length($0); totlen+=thislen } END { printf("average read length: %d bases \n", 4*totlen/NR); }' reads/f011_case_read1.fastq
 
 
 ### Aligning paired-end reads
@@ -81,12 +117,9 @@ tophat2 -r 300 -o tophat/f025_cont_tophat_out   index/f000_chr21_ref_genome_sequ
 tophat2 -r 300 -o tophat/f026_cont_tophat_out   index/f000_chr21_ref_genome_sequence   reads/f016_cont_read1.fastq reads/f016_cont_read2.fastq
 ```
 
-__REMARK:__ For __paired end__ samples the left and the right files have to be separated using an __space__.  
-If separated by a __coma__, tophat understands the two files contain reads form the same sample sequenced in a __single end__ protocol.
+__REMARK:__ For __paired end__ samples the left and the right files have to be separated using an __space__. If separated by a __coma__, tophat understands the two files contain reads form the same sample sequenced in a __single end__ protocol.
 
-
-There are additional parameters that could be passed to the TopHat to optimize its performance:
-
+Among different provided options, *-r* option defines the mate-inner-dist and is used for pair-end reads. It is set based on the experimental setting provided. *-o* option provides the output path for the TopHat results. There are additional parameters that could be passed to the TopHat to optimize its performance:
 
 > * -G: supply GFF with transcript model info (preferred!)
 
