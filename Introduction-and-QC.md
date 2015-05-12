@@ -154,7 +154,11 @@ Additional Tools to identify issues in RNA-Seq data:
 
 Run this from scripts/QC folder::
 ```
+mkdir TrimmomaticReads
+
 java -jar trimmomatic-0.33.jar PE ~/RNASeq/datasets/BodyMap/adrenal_1.fastq ~/RNASeq/datasets/BodyMap/adrenal_2.fastq adrenal_1_paired.fq.gz adrenal_1_unpaired.fq.gz adrenal_2_paired.fq.gz adrenal_2_unpaired.fq.gz  LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:30
+
+gunzip TrimmomaticReads/*
 ```
 This will perform several operations on paired-end reads:
 * LEADING:3 will remove leading low quality or N bases (below quality 3)
