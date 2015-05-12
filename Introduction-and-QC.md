@@ -156,9 +156,11 @@ Run this from scripts/QC folder::
 ```
 mkdir TrimmomaticReads
 
-java -jar trimmomatic-0.33.jar PE ~/RNASeq/datasets/BodyMap/adrenal_1.fastq ~/RNASeq/datasets/BodyMap/adrenal_2.fastq adrenal_1_paired.fq.gz adrenal_1_unpaired.fq.gz adrenal_2_paired.fq.gz adrenal_2_unpaired.fq.gz  LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:30
+java -jar trimmomatic-0.33.jar PE ~/RNASeq/datasets/BodyMap/brain_1.fastq ~/RNASeq/datasets/BodyMap/brain_2.fastq ./TrimmomaticReads/brain_1_paired.fq.gz ./TrimmomaticReads/brain_1_unpaired.fq.gz ./TrimmomaticReads/brain_2_paired.fq.gz ./TrimmomaticReads/brain_2_unpaired.fq.gz ILLUMINACLIP:../../tools/Trimmomatic/trimmomatic-0.33/adapters/TruSeq2-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:30
 
 gunzip TrimmomaticReads/*
+
+fastqc  TrimmomaticReads/brain_1_paired.fq TrimmomaticReads/brain_2_paired.fq
 ```
 This will perform several operations on paired-end reads:
 * LEADING:3 will remove leading low quality or N bases (below quality 3)
