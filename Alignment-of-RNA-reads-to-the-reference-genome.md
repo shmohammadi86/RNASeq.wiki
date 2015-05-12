@@ -269,15 +269,27 @@ for i in {4..6}; do samtools sort -n tophat/f02$i\_cont_tophat_out/accepted_hits
 We can use **samtools** to sort the BAM files __by chromosome position__ (standard/default sorting), and then index them:
 
 ``` bash
+samtools sort tophat/f021_case_tophat_out/accepted_hits.bam  bam_sorted_indexed/g031_case_sorted
+samtools index bam_sorted_indexed/g031_case_sorted.bam
 ```
 
-    samtools sort f021_case_tophat_out/accepted_hits.bam g031_case_sorted
-    samtools sort f022_case_tophat_out/accepted_hits.bam g032_case_sorted
-    samtools sort f023_case_tophat_out/accepted_hits.bam g033_case_sorted
+Or again you can do it all in one step using the following loops:
 
-    samtools sort f024_cont_tophat_out/accepted_hits.bam g034_cont_sorted
-    samtools sort f025_cont_tophat_out/accepted_hits.bam g035_cont_sorted
-    samtools sort f026_cont_tophat_out/accepted_hits.bam g036_cont_sorted
+``` bash
+for i in {1..3}; do 
+   samtools sort tophat/f02$i\_case_tophat_out/accepted_hits.bam  bam_name_sorted/g03$i\_case_sorted_n;
+   samtools index bam_name_sorted/g03$i\_case_sorted_n.bam;
+done
+
+# Sort 'control' bam file by name
+for i in {4..6}; do 
+    samtools sort tophat/f02$i\_cont_tophat_out/accepted_hits.bam  bam_name_sorted/g03$i\_cont_sorted_n;
+    samtools index bam_name_sorted/g03$i\_cont_sorted_n.bam;
+done
+```
+
+
+
 
 And index them (this step is needed by the IGV)
 
