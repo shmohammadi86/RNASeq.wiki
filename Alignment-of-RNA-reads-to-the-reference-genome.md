@@ -16,6 +16,43 @@ Method | Read type | Pros | Cons
 
 Among these tools, TopHat/Bowtie has been used extensively and been chosen for the rest of this workshop. However, it is worth mentioning that HGP-Aligner, which is part of the Open-source software for Computational Biology (OpenCB) movement shows promising results, both in terms of speed and alignment quality, but is still in heavy development phase and thus has been not used here.
 
+## Setup
+Before we run other experiments, we need to setup the environment. The following lines ensure that everything is in the right place:
+
+``` bash
+# Path to main git repository folder
+REPO=~/RNASeq
+
+# Add all tools to the search PATH
+for d in $REPO/tools/*; do 
+   PATH="$PATH:$d"; 
+done
+export PATH
+
+# Change to dataset folder
+cd dataset/ngscouse.org 
+
+# To store bowtie index
+if [ ! -d index ]; then
+   mkdir index
+fi
+
+# To store TopHat alignments
+if [ ! -d tophat ]; then
+   mkdir tophat
+fi
+
+# To store bam files sorted by name
+if [ ! -d bam_name_sorted ]; then
+   mkdir bam_name_sorted
+fi
+
+# To store bam files sorted by position and indexed
+if [ ! -d bam_sorted_indexed ]; then
+   mkdir bam_sorted_indexed
+fi
+```
+
 
 ## Preparing an indexed reference genome
 --------------------------------------------------------------------------------
@@ -39,16 +76,12 @@ There are three main sources which you can download reference genomes from: (i) 
 To index a reference genome in FASTA format, we will use the *bowtie2-build* command. Make sure you have bowtie binary files in your search paths before running any of the commands here. Then, go to the folder containing the genome to index the genome as follows (assuming you are already in the root folder of this repository):
 
 ``` bash
-cd dataset/ngscouse.org 
-mkdir index
 bowtie2-build f000_chr21_ref_genome_sequence.fa index/f000_chr21_ref_genome_sequence
 ```
 
 Or if you want to directly index the genome from Ensembl, use the following commands in bash:
 
 ``` bash
-cd dataset/ngscouse.org 
-mkdir index
 wget ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.21.fa.gz
 gunzip Homo_sapiens.GRCh38.dna.chromosome.21.fa.gz
 bowtie2-build Homo_sapiens.GRCh38.dna.chromosome.21.fa index/Homo_sapiens.GRCh37.75.dna.chromosome.21
@@ -232,34 +265,11 @@ for i in {1..3}; do samtools sort -n tophat/f02$i\_case_tophat_out/accepted_hits
 for i in {4..6}; do samtools sort -n tophat/f02$i\_cont_tophat_out/accepted_hits.bam  bam_name_sorted/g03$i\_cont_sorted_n; done
 ```
 
-### Sorting BAM files by chromosome position
+### Sorting and indexing BAM files by chromosome position
+We can use **samtools** to sort the BAM files __by chromosome position__ (standard/default sorting), and then index them:
 
-
-
-
-
-
-
-This arrangement mode is required by [htseq-count].
-
-You can see how the reads are sorted by name (ie. by pairs) in the BAM file.
-
-    samtools view g031_case_sorted_n.bam | head 
-
-an find the original reads in the fastq file
-
-    grep -A 1 ENST00000270112_43591_43135_1_0_0_0_2:0:0_1:0:0_10 f011_case_read1.fastq
-    grep -A 1 ENST00000270112_43591_43135_1_0_0_0_2:0:0_1:0:0_10 f011_case_read2.fastq
-
-- What does the `-A 1` option does?
-- Where the two reads named exactly the same in the original files?
-
-
-This arrangement of the BAM files by names is needed to use [htseq-count] but
-is not suitable to use other tools like [IGV] for instance.
-Thus sometimes we will need to use two different BAM files per sample, with a different arrangement each.
-
-Use [SAMtools] to sort the BAM files __by chromosome position__ (standard/default sorting)
+``` bash
+```
 
     samtools sort f021_case_tophat_out/accepted_hits.bam g031_case_sorted
     samtools sort f022_case_tophat_out/accepted_hits.bam g032_case_sorted
