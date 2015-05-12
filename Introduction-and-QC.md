@@ -134,7 +134,8 @@ Bad Quality Data:
 Run this from scripts/QC folder: 
 
 ```
-fastqc -o f020_res_fastqc ~/RNASeq/datasets/BodyMap/adrenal_1.fastq
+mkdir f020_res_fastqc
+fastqc -o f020_res_fastqc ~/RNASeq/datasets/BodyMap/brain_1.fastq ~/RNASeq/datasets/BodyMap/brain_2.fastq
 ````
 
 This dataset does not appear to need trimming, however it is still not a bad idea to perform trimming and to remove short sequences.  There are some overrepresented sequences, however these do not match to the known adapter sequences.  
