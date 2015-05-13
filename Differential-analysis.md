@@ -83,36 +83,6 @@ table (touse)
 res[touse,]$table
 ```
 
-Convert BAM files to SAM format
---------------------------------------------------------------------------------
-
-Use [samtools] to convert the BAM files to a SAM (text file) format: 
-
-    samtools view f021_case_tophat_out/accepted_hits.bam > f031_case.sam
-	samtools view f022_case_tophat_out/accepted_hits.bam > f032_case.sam
-	samtools view f023_case_tophat_out/accepted_hits.bam > f033_case.sam
-
-    samtools view f024_cont_tophat_out/accepted_hits.bam > f034_cont.sam
-	samtools view f025_cont_tophat_out/accepted_hits.bam > f035_cont.sam
-	samtools view f026_cont_tophat_out/accepted_hits.bam > f036_cont.sam
-
-<!--
-this step does not seem necessary any more
--->
-
-As the alignment files are now in text format, 
-we can use the Linux shell command `wc` to estimate the number of aligned reads in each sample.
-
-    wc -l *.sam
-
-- Why does it seem that the control samples do have more aligned reads? 
-  Count also the number of reads in each sample (fastq files)
-  
-<!-- 
-    wc -l *.fastq
--->
-
-
 Differential expression using Cuffdiff
 --------------------------------------------------------------------------------
 
