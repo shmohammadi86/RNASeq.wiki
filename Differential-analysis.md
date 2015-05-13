@@ -91,6 +91,16 @@ Now that the alignments are done we can use `cufdiff` to perform a differential 
 In this step the software will make use of the __GTF file__ `f005_chr21_genome_annotation.gtf`. 
 This file contains the annotation of the features (genes, transcripts, ...) of interest in our study. 
 
+Use [samtools] to convert the BAM files to a SAM (text file) format: 
+```
+samtools view f021_case_tophat_out/accepted_hits.bam > f031_case.sam
+samtools view f022_case_tophat_out/accepted_hits.bam > f032_case.sam
+samtools view f023_case_tophat_out/accepted_hits.bam > f033_case.sam
+
+samtools view f024_cont_tophat_out/accepted_hits.bam > f034_cont.sam
+samtools view f025_cont_tophat_out/accepted_hits.bam > f035_cont.sam
+samtools view f026_cont_tophat_out/accepted_hits.bam > f036_cont.sam
+```
 Compare 2 samples:
 	
     cuffdiff -o f040_dif_exp_two f005_chr21_genome_annotation.gtf   f031_case.sam   f034_cont.sam
