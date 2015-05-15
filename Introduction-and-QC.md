@@ -134,6 +134,7 @@ Bad Quality Data:
 Run this from scripts/QC folder: 
 
 ```
+cd /"Temporary Files"/RNASeq/scripts/QC
 mkdir f020_res_fastqc
 fastqc -o f020_res_fastqc /"Temporary Files"/RNASeq/datasets/BodyMap/adrenal_1.fastq /"Temporary Files"/RNASeq/datasets/BodyMap/adrenal_2.fastq
 ````
