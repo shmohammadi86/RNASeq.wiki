@@ -3,7 +3,7 @@
 
 In this section, we will blah blah blah. 
 
-[Quality Scores](### Quality Scores)
+[Quality Scores](## Common problems and their sources)
 
 ##FastQ Format
 * A text-based format used for storing sequence data along with quality scores.
