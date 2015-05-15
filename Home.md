@@ -1,20 +1,9 @@
-Click search icon in upper right-hand corner of desktop. Type "Terminal" and click on the application. 
+Explanation of organization. 
 
-In the terminal window, type 
+Here is the outline of what will be covered:
 
-```
-cd /Temporary\ Files/
-git clone https://github.com/shmohammadi86/RNASeq.git
-sh
-```
-
-Setting up paths for tools
-
-```
-REPO="/Temporary Files/RNASeq"
-
-for d in "$REPO"/tools/*; do 
-   PATH="$PATH:$d"; 
-done
-export PATH
-```
+1. [Quality control](./QC) 
+2. [Read alignment](./Alignment)
+3. [Expression quantification/ count normalization](./Normalization)
+4. [Differential analysis](./Differential-analysis)
+5. [Visualization and post-processing](./Post-processing)
