@@ -3,7 +3,8 @@
 
 In this section, we will blah blah blah. 
 
-[Quality Scores](## Common problems and their sources)
+* [FastQ Format](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control##FastQ-Format
+  * [Quality scores](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control###-Quality-Scores)
 
 ##FastQ Format
 * A text-based format used for storing sequence data along with quality scores.
