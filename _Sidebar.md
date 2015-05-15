@@ -1,4 +1,5 @@
 * [Getting Started](https://github.com/shmohammadi86/RNASeq/wiki/Getting-Started)
+* [Introduction to RNA-Seq](https://github.com/shmohammadi86/RNASeq/wiki/Introduction-to-RNA-Seq)
 * [Quality Control](https://github.com/shmohammadi86/RNASeq/wiki/Introduction-and-QC)
 * [Read Alignment](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-reads-to-the-reference-genome)
 * [Expression Quantification](https://github.com/shmohammadi86/RNASeq/wiki/Expression-quantification)
