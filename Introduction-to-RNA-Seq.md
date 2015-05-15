@@ -6,13 +6,12 @@
 
 http://www.biology.arizona.edu/
 ##RNA-Seq
--High-throughput sequencing of RNA
+* High-throughput sequencing of RNA
 
--Objectives:
-* _de novo_ transcriptome assembly
-* differential gene expression analysis
-* characterize alternative splicing
-
+* Objectives:
+  * _de novo_ transcriptome assembly
+  * differential gene expression analysis
+  * characterize alternative splicing
 
 ###Protocol
 1. Isolate and purify RNA
