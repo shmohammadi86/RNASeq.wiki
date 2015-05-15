@@ -1,6 +1,6 @@
 ## Workshop Outline
 
-In this workshop, we will be working through the following pages. 
+In this workshop, we will be working through the following pages, which can also be accessed via the sidebar.
 
 * [Getting Started](https://github.com/shmohammadi86/RNASeq/wiki/Getting-Started)
   * Download materials and get working space ready
@@ -17,5 +17,3 @@ In this workshop, we will be working through the following pages.
 * [Differential Expression Analysis](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis)
   * edgeR
   * DESeq
-
-These pages may be accessed via the sidebar. 
