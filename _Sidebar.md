@@ -1,4 +1,4 @@
-* Quality Control
-* Read Alignment
-* Expression Quantification
-* Differential Expression Analysis
+* [Quality Control](https://github.com/shmohammadi86/RNASeq/wiki/Introduction-and-QC)
+* [Read Alignment](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-reads-to-the-reference-genome)
+* [Expression Quantification](https://github.com/shmohammadi86/RNASeq/wiki/Expression-quantification)
+* [Differential Expression Analysis](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis)
