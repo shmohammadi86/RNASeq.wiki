@@ -1,3 +1,5 @@
+## Open Terminal
+
 Click search icon in upper right-hand corner of desktop. Type "Terminal" and click on the application.
 
 In the terminal window, type
@@ -8,7 +10,7 @@ git clone https://github.com/shmohammadi86/RNASeq.git
 sh
 ```
 
-Setting up paths for tools
+## Setting up paths for tools
 
 ```
 REPO="/Temporary Files/RNASeq"
