@@ -3,8 +3,14 @@
 
 In this section, we will blah blah blah. 
 
-* [FastQ Format](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#fastq-format)
+* [FastQ format](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#fastq-format)
   * [Quality scores](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#quality-scores)
+* [Common problems and their sources](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#common-problems-and-their-sources)
+  * [Technical variation](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#technical-variation)
+  * [Adapter contamination](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#adapter-contamination)
+  * [Poor read quality](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#poor-read-quality)
+    * [Identifying problems (FastQC)](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#identifying-problems-fastqc)
+    * [Fixing problems (Trimmomatic)]https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#fixing-problems-trimmomatic)
 
 ##FastQ Format
 * A text-based format used for storing sequence data along with quality scores.
