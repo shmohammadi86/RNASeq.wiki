@@ -85,7 +85,7 @@ MiSeq machines, however some researchers specify their own adapters.
 
 Example using the TruSeq Universal Adapter:
 ```
-grep AATGATACGGCGACCACCGAGATCTACACTCTTTCCCTACACGACGCTCTTCCGATCT /"Temporary Files"/datasets/BodyMap/adrenal_1.fastq | wc -l
+grep AATGATACGGCGACCACCGAGATCTACACTCTTTCCCTACACGACGCTCTTCCGATCT /"Temporary Files"/RNASeq/datasets/BodyMap/adrenal_1.fastq | wc -l
 ```
 
 To address adapter contamination issues:
