@@ -6,14 +6,13 @@ In this workshop, we will be working through the following pages, which can also
   * Download materials and get working space ready
 
 * [Quality Control](https://github.com/shmohammadi86/RNASeq/wiki/Introduction-and-QC)
-  * blah
+  * _Tools_: FastQC, Trimmomatic
 
 * [Read Alignment](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-reads-to-the-reference-genome)
-  * blah
+  * _Tools_: Bowtie/Tophat, Samtools
 
 * [Expression Quantification](https://github.com/shmohammadi86/RNASeq/wiki/Expression-quantification)
-  * summarizeOverlaps
+  * _Tools_: summarizeOverlaps() R function
 
 * [Differential Expression Analysis](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis)
-  * edgeR
-  * DESeq
+  * _Tools_: edgeR, DESeq2
