@@ -3,6 +3,8 @@ Note to self:
 - BUT you should normalize if blah blah
 - but we won't go over this (point to resources)
 
+* 
+
 In this section we will use the aligned reads in the sorted *bam* format from [previous module](../Alignment-of-RNA-reads-to-the-reference-genome) and count the number of reads that are mapped to annotated genomic features. These counts are affected by a number of factors that need to be taken care of before reporting an absolute expression value. Reads per kilobase per million mapped reads (RPKM), or FPKM for paired-end reads, is one such method which corrects for the two most obvious factors affecting the raw number of reads per gene, transcript:
    1. The total number of reads produced (library size)
    2. Length of genomic features
