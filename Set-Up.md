@@ -5,4 +5,5 @@ In the terminal window, type
 ```
 cd /Temporary\ Files/
 git clone https://github.com/shmohammadi86/RNASeq.git
+sh
 ```
