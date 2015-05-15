@@ -7,3 +7,14 @@ cd /Temporary\ Files/
 git clone https://github.com/shmohammadi86/RNASeq.git
 sh
 ```
+
+Setting up paths for tools
+
+```
+REPO="/Temporary Files/RNASeq"
+
+for d in "$REPO"/tools/*; do 
+   PATH="$PATH:$d"; 
+done
+export PATH
+```
