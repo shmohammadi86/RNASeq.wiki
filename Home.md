@@ -5,6 +5,9 @@ In this workshop, we will be working through the following pages, which can also
 * [Getting Started](https://github.com/shmohammadi86/RNASeq/wiki/Getting-Started)
   * Download materials and get working space ready
 
+* [Introduction to RNA-Seq](https://github.com/shmohammadi86/RNASeq/wiki/Introduction-to-RNA-Seq)
+  * Blah
+
 * [Quality Control](https://github.com/shmohammadi86/RNASeq/wiki/Introduction-and-QC)
   * _Tools_: FastQC, Trimmomatic
 
