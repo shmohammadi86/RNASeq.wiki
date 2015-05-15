@@ -3,7 +3,7 @@
 
 In this section, we will blah blah blah. 
 
-[Quality Scores](###Quality Scores)
+[Quality Scores](### Quality Scores)
 
 ##FastQ Format
 * A text-based format used for storing sequence data along with quality scores.
@@ -27,7 +27,7 @@ HHGHHHHHGHEGGGFBHHHFFGD>BGEGGGHBHHHHHHHDBBB>>@3@@ABBCBEBABFBB@B@>=@########
 ```
 
 
-###Quality Scores
+### Quality Scores
 The Illumina sequencer records a quality score for the fluorescence of each base.  Quality (Phred) scores give the base-calling error probabilities
 
 ![](http://upload.wikimedia.org/math/5/7/4/57446e5cfc3efb3788ec8fb7cc4f9f16.png)
