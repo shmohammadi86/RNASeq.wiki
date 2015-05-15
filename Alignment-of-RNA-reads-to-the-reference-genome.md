@@ -1,5 +1,7 @@
 # Read alignment
 
+[test](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-reads-to-the-reference-genome#setup)
+
 ## Overview of available methods 
 --------------------------------------------------------------------------------
 
