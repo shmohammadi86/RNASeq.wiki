@@ -1,6 +1,8 @@
 ***
 # Quality control of RNA-Seq reads
 
+In this section, we will blah blah blah. 
+
 ##FastQ Format
 * A text-based format used for storing sequence data along with quality scores.
 * Consists of 4 lines per sequence:
