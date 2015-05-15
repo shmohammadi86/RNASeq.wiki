@@ -1,5 +1,3 @@
-# Differential Expression Analysis
-
 In this section, we will perform differential expression analysis of RNA-seq expression profiles. 
 
 _Input:_ count matrix
