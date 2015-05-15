@@ -11,13 +11,13 @@ sh
 ```
 Type `cd RNASeq` so that you are working in the directory `RNASeq`, where all the working files are located.
 
-Type `ls` to view the following subdirectories within the `RNASeq` directory:
+Type `ls` to view the following subdirectories:
 
-* `datasets` 
-* `tools`
-* `scripts`
+* `datasets`: Contains all the files for analysis
+* `tools`: Contains all the analysis tools
+* `scripts`: Contains all the scripts (code) 
 
-### Set up paths for tools
+### Set up paths so that tools can be run from within any directory
 
 ```
 REPO="/Temporary Files/RNASeq"
