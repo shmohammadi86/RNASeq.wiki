@@ -9,8 +9,9 @@ cd /Temporary\ Files/
 git clone https://github.com/shmohammadi86/RNASeq.git
 sh
 ```
+Type `cd RNASeq` so that you are working in the directory `RNASeq`, where all the working files are located.
 
-Type `ls` to view the following directories:
+Type `ls` to view the following subdirectories within the `RNASeq` directory:
 
 * `datasets` 
 * `tools`
