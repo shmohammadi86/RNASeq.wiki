@@ -1,7 +1,9 @@
-# Workshop Outline
+## Workshop Outline
 
-* Getting Started
-* Quality Control
-* Read Alignment
-* Expression Quantification
-* Differential Expression Analysis
+* [Getting Started](https://github.com/shmohammadi86/RNASeq/wiki/Getting-Started)
+* [Quality Control](https://github.com/shmohammadi86/RNASeq/wiki/Introduction-and-QC)
+* [Read Alignment](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-reads-to-the-reference-genome)
+* [Expression Quantification](https://github.com/shmohammadi86/RNASeq/wiki/Expression-quantification)
+* [Differential Expression Analysis](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis)
+
+These pages may be accessed via the sidebar. 
