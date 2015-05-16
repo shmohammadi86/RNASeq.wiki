@@ -5,10 +5,11 @@
 http://www.biology.arizona.edu/
 ## RNA-Seq
 
-* RNA-seq is a technology that uses the capabilities of next-generation sequencing to reveal a snapshot of RNA presence and quantity from a genome. Some common objectives of RNA-seq are:
-  * _de novo_ transcriptome assembly
-  * differential gene expression analysis
-  * characterize alternative splicing
+RNA-seq is a technology that uses the capabilities of next-generation sequencing to reveal a snapshot of RNA presence and quantity from a genome. Some common objectives of RNA-seq are:
+
+* _de novo_ transcriptome assembly
+* differential gene expression analysis
+* characterization of alternative splicing
 
 ## Generic RNA-Seq Protocol
 
