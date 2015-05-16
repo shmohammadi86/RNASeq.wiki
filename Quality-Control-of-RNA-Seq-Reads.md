@@ -54,32 +54,39 @@ To minimize effects of technical error, samples should be randomized, RNA carefu
 Samples should be multiplexed and pooled in lanes, so that all samples are present in each lane.  If the experiment involves too many samples to do this, a blocked design should be used [(Auer and Doerge, 2010)](http://www.ncbi.nlm.nih.gov/pubmed/20439781).
 
 ###Adapter Contamination
-Adapters are used in NGS to allow for indexing/barcoding (allows for multiplexing), for PCR amplification of adapter-ligated DNA, and to allow DNA fragments to bind to the flow cell for sequencing.  Shorter DNA inserts can lead to sequencing of adapters.  This is especially common when sequencing small RNAs, in which the reads sequenced are longer than the RNAs, leading to the sequencing of parts of the adapters.
-To identify adapter contamination:
-* Look at the overrepresented sequences in FastQC
-* Use the command grep to search for adapters: search for adapters sequences as well as the reverse complements, complements, and reverse sequences.  Adapters may not be complete, so also search for the beginning as well as the end of these sequences.  TruSeq2 adapter sequences are generally used in GAII machines and TruSeq3 adapter sequences are used by HiSeq and
-MiSeq machines, however some researchers specify their own adapters.  
 
-Example using the TruSeq Universal Adapter:
+Adapters are used in NGS to allow for 
+* indexing/barcoding (i.e. multiplexing)
+* PCR amplification of adapter-ligated DNA
+* binding of DNA fragments to the flow cell for sequencing.
+
+One potential problem is the accidental sequencing of parts of the adapters. This is especially common when sequencing small RNAs, in which the reads sequenced are longer than the RNAs.
+
+To identify whether adapter contamination has occurred:
+* Look at the overrepresented sequences in FastQC
+* Use the command `grep` to search for adapters sequences as well as the reverse complements, complements, and reverse sequences.  
+* Adapters may not be complete, so also search for the beginning as well as the end of these sequences.  TruSeq2 adapter sequences are generally used in GAII machines and TruSeq3 adapter sequences are used by HiSeq and MiSeq machines, however some researchers specify their own adapters.  
+
+Example using the TruSeq universal adapter sequence:
 ```
 grep AATGATACGGCGACCACCGAGATCTACACTCTTTCCCTACACGACGCTCTTCCGATCT /"Temporary Files"/RNASeq/datasets/BodyMap/adrenal_1.fastq | wc -l
 ```
 
-To address adapter contamination issues:
-* [cutadapt](http://journal.embnet.org/index.php/embnetjournal/article/view/200/479) - a tool developed for removal of adapter contamination from NGS data.  Can also remove low quality ends of reads.
-* [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) - Trimmomatic performs a number of trimming and data pre-processing tasks.  Trimmomatic will be briefly covered below.
+There are a few tools that address adapter contamination issues:
+* [cutadapt](http://journal.embnet.org/index.php/embnetjournal/article/view/200/479) is a tool developed for removal of adapter contamination from NGS data.  It can also remove low quality ends of reads.
+* [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) performs a number of trimming and data pre-processing tasks.  Trimmomatic will be briefly covered below.
 
 Trimmomatic and cutadapt perform nearly identically in terms of sensitivity, however Trimmomatic is much faster.  For colorspace data, one must use cutadapt.
 
 ###Poor Read Quality
-Before alignment of reads to a reference and quantification of reads can begin, we must remove poorly identified bases from our reads.  The base quality often drops towards the end of reads.  This is due to errors accumulating as sequencing by synthesis is performed along the length of the reads.  In sequencing by synthesis, many identical molecules are sequenced at the same time in a step-wise, synchronous manner, and the 'average' signal is obtained for each cluster of identical molecules.    At each step in the process, error is possible and by the time one gets to the end of the reads desynchronization many times occurs, leading greater difficulty in identifying bases at the ends of the reads [(Fuller el al, 2009)](http://arep.med.harvard.edu/pdf/Fuller_09.pdf).
+Before alignment of reads to a reference and quantification of reads can begin, we must remove poorly identified bases from our reads.  The base quality often drops towards the end of reads.  This is due to errors accumulating as sequencing by synthesis is performed along the length of the reads.  In sequencing by synthesis, many identical molecules are sequenced at the same time in a step-wise, synchronous manner, and the 'average' signal is obtained for each cluster of identical molecules.  At each step in the process, error is possible and by the time one gets to the end of the reads, desynchronization has occurred many times, leading to greater difficulty in identifying bases at the ends of the reads [(Fuller el al, 2009)](http://arep.med.harvard.edu/pdf/Fuller_09.pdf).
 
+## Using the FASTQC Tool to Identify Problems
 
-## Identifying Problems Using FastQC
-[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) provides a way to look at the quality of the dataset.
+[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a tool that allows the user to look at the quality of the dataset.
 
-FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced by FastQC are particularly useful for RNA-Seq datasets.  The plots I find most useful are:
-* Per base sequence quality - allows you to determine whether data should be trimmed
+FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced by FastQC are particularly useful for RNA-Seq datasets.  The plots that many find most useful are:
+* Per base sequence quality - allows user to determine whether data should be trimmed
 
 Good Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/GoodPerBaseSeqQuality.png)
@@ -87,7 +94,7 @@ Good Quality Data:
 Bad Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadPerBaseSeqQuality.png)
 
-* Per sequence quality scores - allows you to look at overall quality of the reads
+* Per sequence quality scores - allows user to look at overall quality of the reads
 
 Good Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/GoodPerSequenceQualityScores.png)
@@ -95,7 +102,7 @@ Good Quality Data:
 Bad Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadPerSequenceQualityScores.png)
 
-* Overrepresented sequences - allows you to look for adapter contamination
+* Overrepresented sequences - allows user to look for adapter contamination
 
 Good Quality Data:
 
