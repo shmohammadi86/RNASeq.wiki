@@ -21,8 +21,8 @@ http://www.biology.arizona.edu/
 4. Sequencing
 5. Data Analysis (such as quality control, read alignment to a reference genome, transcript quantification, differential expression analysis, etc.)
                                    
-
 ***
+
 Generic protocol to sequence mRNAs:
 
 <p align="center">
@@ -31,4 +31,3 @@ Generic protocol to sequence mRNAs:
 
 
 http://cmb.molgen.mpg.de/2ndGenerationSequencing/Solas/RNA-seq.html
-***
