@@ -1,4 +1,4 @@
-# Workshop Outline
+## Workshop Outline
 
 In this workshop, we will be working through the following pages, which can also be accessed via the sidebar.
 
