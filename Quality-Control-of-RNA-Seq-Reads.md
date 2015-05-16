@@ -1,6 +1,3 @@
-***
-# Quality control of RNA-Seq reads
-
 In this section, we will blah blah blah. 
 
 * [FastQ format](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#fastq-format)
