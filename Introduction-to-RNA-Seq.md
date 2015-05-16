@@ -1,10 +1,10 @@
 #Introduction to RNA-Seq
 
-##The Central Dogma of Molecular Biology
+###The Central Dogma of Molecular Biology
 ![](http://www.biology.arizona.edu/molecular_bio/problem_sets/mol_genetics_of_eukaryotes/graphics/13t.gif)
 
 http://www.biology.arizona.edu/
-##RNA-Seq
+###RNA-Seq
 * High-throughput sequencing of RNA
 
 * Objectives:
@@ -12,7 +12,7 @@ http://www.biology.arizona.edu/
   * differential gene expression analysis
   * characterize alternative splicing
 
-###Protocol
+####Protocol
 1. Isolate and purify RNA
 1. Assess the purity and yield of RNA
 1. Enrich target RNAs (such as through polyA selection, size selection, or removal or non-target sequences through hybridization to probes)
