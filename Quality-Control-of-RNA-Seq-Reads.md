@@ -11,8 +11,7 @@ In this section, we will begin with *fastq* files that contain raw sequence data
 
 ##FastQ Format
 
-FastQ text-based format used for storing sequence data along with quality scores.
-* Consists of 4 lines per sequence:
+FastQ is a text-based format used for storing sequence data along with quality scores. Files consist of 4 lines per sequence:
 
 1. '@' character, followed by sequence ID and possibly a sequence description
 
@@ -31,15 +30,14 @@ GGGGAATCCGACTGTTTAATTAAAACAAAGCATTGCGATGGTCCCTGCGGATGCTAACGCAATGTGATTTCTGCC
 HHGHHHHHGHEGGGFBHHHFFGD>BGEGGGHBHHHHHHHDBBB>>@3@@ABBCBEBABFBB@B@>=@########
 ```
 
-
 ### Quality Scores
-The Illumina sequencer records a quality score for the fluorescence of each base.  Quality (Phred) scores give the base-calling error probabilities
+The Illumina sequencer records a quality score for the fluorescence of each base.  Quality (Phred) scores give the base-calling error probabilities:
 
 ![](http://upload.wikimedia.org/math/5/7/4/57446e5cfc3efb3788ec8fb7cc4f9f16.png)
 
 ![](http://upload.wikimedia.org/math/9/b/8/9b81bbe1abc9e35158072bbe82130b9c.png)
 
-p = the probability of an erroneous base call
+where *p* is the probability of an erroneous base call.
 
 http://en.wikipedia.org/wiki/FASTQ_format
 
@@ -70,7 +68,7 @@ Trimmomatic and cutadapt perform nearly identically in terms of sensitivity, how
 Before alignment of reads to a reference and quantification of reads can begin, we must remove poorly identified bases from our reads.  The base quality often drops towards the end of reads.  This is due to errors accumulating as sequencing by synthesis is performed along the length of the reads.  In sequencing by synthesis, many identical molecules are sequenced at the same time in a step-wise, synchronous manner, and the 'average' signal is obtained for each cluster of identical molecules.    At each step in the process, error is possible and by the time one gets to the end of the reads desynchronization many times occurs, leading greater difficulty in identifying bases at the ends of the reads [(Fuller el al, 2009)](http://arep.med.harvard.edu/pdf/Fuller_09.pdf).
 
 
-## Identifying problems (FastQC)
+## Identifying Problems Using FastQC
 [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) provides a way to look at the quality of the dataset.
 
 FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced by FastQC are particularly useful for RNA-Seq datasets.  The plots I find most useful are:
@@ -121,7 +119,7 @@ Additional Tools to identify issues in RNA-Seq data:
 * [htSeqTools](http://www.bioconductor.org/packages/2.9/bioc/html/htSeqTools.html) - Bioconductor package for preprocessing data. Allows for visualization of sample correlations, removal of over-amplification artifacts, visualization of coverage profiles, and to identify genomic regions with a large accumulation of reads.
 * [RNA-SeQC](http://www.broadinstitute.org/cancer/cga/rna-seqc) - Different from the other tools in that it provides a few kinds of quality control: read counts (such as duplicate reads, mapped reads and mapped unique reads, rRNA reads, transcript-annotated reads, strand specificity), coverage (like mean coverage, mean coefficient of variation, 5’/3’ coverage, gaps in coverage, GC bias) and expression correlation (the tool provides RPKM-based estimation of expression levels). 
 
-## Fixing problems (Trimmomatic)
+## Fixing Problems Using Trimmomatic
 
 [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) is a program that performs a variety of trimming and filtering procedures for single-end and paried-end data.  It requires Java to run, but is fast and user-friendly.  Trimming occurs in the order which the steps are specified on the command line. Therefore, if trimming Illumina adapter sequences, put this at the front of the command (before LEADING).
 
