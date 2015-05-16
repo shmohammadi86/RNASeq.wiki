@@ -151,24 +151,24 @@ java -jar ../../tools/Trimmomatic/trimmomatic-0.33/trimmomatic-0.33.jar PE /"Tem
 gunzip TrimmomaticReads/*
 ```
 
-This will perform several operations on paired-end reads:
+The following options within the command perform various operations on the paired-end reads:
 * `LEADING:3` will remove leading low quality or N bases (below quality 3)
 * `TRAILING:3` will remove trailing low quality or N bases (below quality 3)
 * `SLIDINGWINDOW:4:20` will scan the read with a 4-base wide sliding window, cutting when the average quality per base drops below 20
-* MINLEN:30 will drop reads below the 30 bases long
+* `MINLEN:30` will drop reads below the 30 bases long
 
-Trimming occurs in the order which the steps are specified on the command line. Therefore, if trimming Illumina adapter sequences, put this at the front of the command (before `LEADING`).
+Trimming occurs in the order which the steps are specified on the command line. Therefore, if trimming Illumina adapter sequences, specify that at the front of the command before the options begin (i.e. before `LEADING`).
 
 Additional options:
-* ILLUMINACLIP: \<fastaWithAdaptersEtc\>:\<seed mismatches\>:\<palindrome clip threshold\>:\<simple clip threshold\>
-fastaWithAdaptersEtc: specifies the path to a fasta file containing all the adapters, PCR sequences etc.  
-seedMismatches: specifies the maximum mismatch count which will still allow a full match to be performed
+* `ILLUMINACLIP: \<fastaWithAdaptersEtc\>:\<seed mismatches\>:\<palindrome clip threshold\>:\<simple clip threshold\>
+fastaWithAdaptersEtc`: specifies the path to a fasta file containing all the adapters, PCR sequences etc.  
+* `seedMismatches`: specifies the maximum mismatch count which will still allow a full match to be performed
 palindromeClipThreshold: specifies how accurate the match between the two 'adapter ligated' reads must be for PE palindrome read alignment.
 simpleClipThreshold: specifies how accurate the match between any adapter etc. sequence must be against a read.
-* CROP:\<length\>
-length: The number of bases to keep, from the start of the read.
-* HEADCROP:\<length\>
-length: The number of bases to remove from the start of the read.
+* `CROP:\<length\>
+length`: The number of bases to keep, from the start of the read.
+* `HEADCROP:\<length\>
+length`: The number of bases to remove from the start of the read.
 
 ## Additional Tools to identify issues in RNA-Seq data:
 
