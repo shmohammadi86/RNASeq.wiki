@@ -85,15 +85,15 @@ Before alignment of reads to a reference and quantification of reads can begin, 
 
 In sequencing by synthesis, many identical molecules are sequenced at the same time in a step-wise, synchronous manner, and the 'average' signal is obtained for each cluster of identical molecules.  Error is possible at each step in the process and by the time end of the reads is reached, desynchronization has potentially occurred many times. This leads to greater difficulty in identifying bases at the ends of the reads, prompting the need to trim the ends of reads as a means of quality control [(Fuller el al, 2009)](http://arep.med.harvard.edu/pdf/Fuller_09.pdf).
 
-## Using the FASTQC Tool to Identify Problems
+## FASTQC Tool for Identifying Problems
 
 [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a tool that allows the user to look at the quality of the dataset.
 
 FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced by FastQC are particularly useful for RNA-Seq datasets.  The plots that many find most useful are shown below. 
 
-### Per base sequence quality 
+### Per-Base Sequence Quality Plots
 
-- allows user to determine whether data should be trimmed
+These plots allow the user to determine whether data should be trimmed.
 
 * Good Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/GoodPerBaseSeqQuality.png)
@@ -101,9 +101,9 @@ FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots pro
 * Bad Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadPerBaseSeqQuality.png)
 
-### Per sequence quality scores
+### Per-Sequence Quality Scores
 
- - allows user to look at overall quality of the reads
+These plots allow the user to look at overall quality of the reads.
 
 * Good Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/GoodPerSequenceQualityScores.png)
@@ -111,9 +111,9 @@ FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots pro
 * Bad Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadPerSequenceQualityScores.png)
 
-### Overrepresented sequences 
+### Overrepresented Sequence Tables
 
-- allows user to look for adapter contamination
+These tables allow the user to look for adapter contamination.
 
 * Good Quality Data:
 
@@ -138,19 +138,11 @@ fastqc -o f020_res_fastqc /"Temporary Files"/RNASeq/datasets/BodyMap/adrenal_1.f
 
 This dataset does not appear to need trimming, however it is still not a bad idea to perform trimming and to remove short sequences.  There are some overrepresented sequences, however these do not match to the known adapter sequences.  
 
+## Trimmomatic Tool for Fixing Problems
 
-Additional Tools to identify issues in RNA-Seq data:
+[Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) is a program that performs a variety of trimming and filtering procedures for single-end and paired-end data.  It requires Java to run, but is fast and user-friendly.  
 
-* [FastX-Toolkit](http://hannonlab.cshl.edu/fastx_toolkit/) - A collection of tools for pre-processing and summarizing FASTA/FASTQ files; very fast.  Tools include a FASTQ to FASTA converter, tools to summarize quality data and nucleotide distribution, trimming capabilities, and a barcode splitter.
-* [RSeQC](http://code.google.com/p/rseqc/) - Tools to analyze RNA-Seq experiments in various ways: sequence quality, sequencing depth, strand specificity, GC bias, read distribution over the genome structure and coverage uniformity.  With the use of R, visualization of results can be performed by genome browsers like UCSC, IGB and IGV. 
-* [htSeqTools](http://www.bioconductor.org/packages/2.9/bioc/html/htSeqTools.html) - Bioconductor package for preprocessing data. Allows for visualization of sample correlations, removal of over-amplification artifacts, visualization of coverage profiles, and to identify genomic regions with a large accumulation of reads.
-* [RNA-SeQC](http://www.broadinstitute.org/cancer/cga/rna-seqc) - Different from the other tools in that it provides a few kinds of quality control: read counts (such as duplicate reads, mapped reads and mapped unique reads, rRNA reads, transcript-annotated reads, strand specificity), coverage (like mean coverage, mean coefficient of variation, 5’/3’ coverage, gaps in coverage, GC bias) and expression correlation (the tool provides RPKM-based estimation of expression levels). 
-
-## Fixing Problems Using Trimmomatic
-
-[Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) is a program that performs a variety of trimming and filtering procedures for single-end and paried-end data.  It requires Java to run, but is fast and user-friendly.  Trimming occurs in the order which the steps are specified on the command line. Therefore, if trimming Illumina adapter sequences, put this at the front of the command (before LEADING).
-
-Run this from scripts/QC folder::
+Run this from scripts/QC folder:
 ```
 mkdir TrimmomaticReads
 
@@ -158,11 +150,14 @@ java -jar ../../tools/Trimmomatic/trimmomatic-0.33/trimmomatic-0.33.jar PE /"Tem
 
 gunzip TrimmomaticReads/*
 ```
+
 This will perform several operations on paired-end reads:
-* LEADING:3 will remove leading low quality or N bases (below quality 3)
-* TRAILING:3 will remove trailing low quality or N bases (below quality 3)
-* SLIDINGWINDOW:4:20 will scan the read with a 4-base wide sliding window, cutting when the average quality per base drops below 20
+* `LEADING:3` will remove leading low quality or N bases (below quality 3)
+* `TRAILING:3` will remove trailing low quality or N bases (below quality 3)
+* `SLIDINGWINDOW:4:20` will scan the read with a 4-base wide sliding window, cutting when the average quality per base drops below 20
 * MINLEN:30 will drop reads below the 30 bases long
+
+Trimming occurs in the order which the steps are specified on the command line. Therefore, if trimming Illumina adapter sequences, put this at the front of the command (before `LEADING`).
 
 Additional options:
 * ILLUMINACLIP: \<fastaWithAdaptersEtc\>:\<seed mismatches\>:\<palindrome clip threshold\>:\<simple clip threshold\>
@@ -174,3 +169,10 @@ simpleClipThreshold: specifies how accurate the match between any adapter etc. s
 length: The number of bases to keep, from the start of the read.
 * HEADCROP:\<length\>
 length: The number of bases to remove from the start of the read.
+
+## Additional Tools to identify issues in RNA-Seq data:
+
+* [FastX-Toolkit](http://hannonlab.cshl.edu/fastx_toolkit/) - A collection of tools for pre-processing and summarizing FASTA/FASTQ files; very fast.  Tools include a FASTQ to FASTA converter, tools to summarize quality data and nucleotide distribution, trimming capabilities, and a barcode splitter.
+* [RSeQC](http://code.google.com/p/rseqc/) - Tools to analyze RNA-Seq experiments in various ways: sequence quality, sequencing depth, strand specificity, GC bias, read distribution over the genome structure and coverage uniformity.  With the use of R, visualization of results can be performed by genome browsers like UCSC, IGB and IGV. 
+* [htSeqTools](http://www.bioconductor.org/packages/2.9/bioc/html/htSeqTools.html) - Bioconductor package for preprocessing data. Allows for visualization of sample correlations, removal of over-amplification artifacts, visualization of coverage profiles, and to identify genomic regions with a large accumulation of reads.
+* [RNA-SeQC](http://www.broadinstitute.org/cancer/cga/rna-seqc) - Different from the other tools in that it provides a few kinds of quality control: read counts (such as duplicate reads, mapped reads and mapped unique reads, rRNA reads, transcript-annotated reads, strand specificity), coverage (like mean coverage, mean coefficient of variation, 5’/3’ coverage, gaps in coverage, GC bias) and expression correlation (the tool provides RPKM-based estimation of expression levels). 
