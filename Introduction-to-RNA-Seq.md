@@ -1,4 +1,3 @@
-#Introduction to RNA-Seq
 
 ###The Central Dogma of Molecular Biology
 ![](http://www.biology.arizona.edu/molecular_bio/problem_sets/mol_genetics_of_eukaryotes/graphics/13t.gif)
