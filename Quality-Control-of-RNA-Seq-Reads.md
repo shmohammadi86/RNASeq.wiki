@@ -44,7 +44,14 @@ http://en.wikipedia.org/wiki/FASTQ_format
 ## Common problems and their sources
 
 ###Technical Variation 
-Technical variation in RNA-Seq experiments can come from many different sources, such as differences in RNA yield and quality, flow cell/lane effects, and library preparation batch effects.  To minimize effects of technical error, samples should be randomized, RNA carefully checked to determine quality, and samples should be diluted to equivalent concentrations.  Samples should be multiplexed and pooled in lanes, thus either all samples should be present in each lane.  If the experiment involves too many samples to do this, a blocked design should be used [(Auer and Doerge, 2010)](http://www.ncbi.nlm.nih.gov/pubmed/20439781).
+Technical variation in RNA-Seq experiments can come from many different sources, such as 
+* differences in RNA yield and quality
+* flow cell/lane effects
+* library preparation batch effects.
+
+To minimize effects of technical error, samples should be randomized, RNA carefully checked to determine quality, and samples diluted to equivalent concentrations.  
+
+Samples should be multiplexed and pooled in lanes, so that all samples are present in each lane.  If the experiment involves too many samples to do this, a blocked design should be used [(Auer and Doerge, 2010)](http://www.ncbi.nlm.nih.gov/pubmed/20439781).
 
 ###Adapter Contamination
 Adapters are used in NGS to allow for indexing/barcoding (allows for multiplexing), for PCR amplification of adapter-ligated DNA, and to allow DNA fragments to bind to the flow cell for sequencing.  Shorter DNA inserts can lead to sequencing of adapters.  This is especially common when sequencing small RNAs, in which the reads sequenced are longer than the RNAs, leading to the sequencing of parts of the adapters.
