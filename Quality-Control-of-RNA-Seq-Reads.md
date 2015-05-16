@@ -1,4 +1,4 @@
-In this section, we will blah blah blah. 
+In this section, we will begin with *fastq* files that contain raw sequence data, and perform quality control on them. 
 
 * [FastQ format](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#fastq-format)
   * [Quality scores](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#quality-scores)
@@ -10,7 +10,8 @@ In this section, we will blah blah blah.
 * [Fixing problems (Trimmomatic)](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#fixing-problems-trimmomatic)
 
 ##FastQ Format
-* A text-based format used for storing sequence data along with quality scores.
+
+FastQ text-based format used for storing sequence data along with quality scores.
 * Consists of 4 lines per sequence:
 
 1. '@' character, followed by sequence ID and possibly a sequence description
