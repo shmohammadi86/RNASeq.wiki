@@ -1,20 +1,17 @@
-# Read alignment
+In this section we will. Examples will be performed on blah blah blah. 
 
-## Overview of available methods 
---------------------------------------------------------------------------------
-
+## Overview of Available Methods 
 
 There are various methods for aligning short reads to a reference genome, depending on the experimental setting, speed, and required sensitivity. The following table summarizes the most widely used tools and their pros/cons:
 
-
-Method | Read type | Pros | Cons
+Method | Read Type | Pros | Cons
 --- | --- | --- | ---
 [BWA](http://bio-bwa.sourceforge.net/) | DNA | Sensitivity | Slower than bowtie, no big INDELS
 [Bowtie& Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) | DNA  | Speed | Less sensitive than BWA, no big INDELS
 [TopHat](http://tophat.cbcb.umd.edu) | RNA | Standard method | 1. It uses Bowtie2 to align reads, so it is not very sensitive, usually maps 75% of reads 2. Not ready for long reads (>150bp), mapping decrease to below 50% Poor performance, can take several hours to map 3. Big memory footprint and a lot of disk used 4. Mapping fall down with mismatches, INDELS and longer reads
 [HPG-Aligner](http://wiki.opencb.org/projects/hpg/doku.php?id=aligner:downloads ) | RNA/DNA | Better sensitivity, longer reads, various HPC implementations (multicore, SSE, GPUs), only one execution is needed to generate the BAM output file (saves disk) | Still under development (unstable code)
 
-Among these tools, TopHat/Bowtie has been used extensively and been chosen for the rest of this workshop. However, it is worth mentioning that HGP-Aligner, which is part of the Open-source software for Computational Biology (OpenCB) movement shows promising results, both in terms of speed and alignment quality, but is still in heavy development phase and thus has been not used here.
+Among these tools, TopHat/Bowtie has been used extensively and been chosen for the rest of this workshop. It is worth mentioning that HPG-Aligner, which is part of the Open-source software for Computational Biology (OpenCB) movement shows promising results, both in terms of speed and alignment quality; however, it is still in the development phase and thus is not demonstrated here.
 
 ## Setup
 Before we run other experiments, we need to setup the environment. The following lines ensure that everything is in the right place:
@@ -53,23 +50,28 @@ if [ ! -d bam_sorted_indexed ]; then
 fi
 ```
 
+## Preparing an Indexed Reference Genome
 
-## Preparing an indexed reference genome
---------------------------------------------------------------------------------
+The first step in using any alignment method is to prepare an *index* for the reference genome under study. While traditional sequence alignment methods such as the **Smith-Waterman (SW) algorithm** and **BLAST** have been traditionally used to align DNA/protein sequences to find functional orthologs, they are poor choices for aligning large number of short reads to a reference genome, both due to memory requirements as well as the alignment speed. 
 
-The first step in using any alignment method is to prepare an *index* for the reference genome under study. While traditional sequence alignment methods such as the **Smith-Waterman (SW) algorithm** and **BLAST** have been traditionally used to align DNA/protein sequences to find functional orthologs, they are poor choices for aligning large number of short reads to a reference genome, both due to memory requirements as well as the alignment speed. As such, new data structures have been specifically developed for this task. **Burrows-Wheeler Transform (BWT)** algorithm is one such alternative which has much faster speed than BLAST, but has lower sensitivity. **Suffix Arrays (SA) algorithm** is another alternative which has higher performance than BWT, but has higher memory requirements. When we *index* a reference genome, depending on the aligner, it typically constructs one of these two datastructures and store it in a format that is proper for its internal use. Here, we focus on preparing an indexed genome to be use by TopHat/Bowtie. There are two main options in this case: (i) if we are studying a widely used species, we can directly download a pre-built index and use it, (ii) if we are studying a new species, or if we are only interested in a subset of its genome, we can build an indexed genome from scratch. Both of these methods are describe here.
+As such, new data structures have been specifically developed for this task. **Burrows-Wheeler Transform (BWT)** algorithm is one such alternative which has much faster speed than BLAST, but has lower sensitivity. **Suffix Arrays (SA) algorithm** is another alternative which has higher performance than BWT, but has higher memory requirements. 
+
+When we *index* a reference genome, depending on the aligner, it typically constructs one of these two data structures and stores it in a format that is proper for its internal use. Here, we focus on preparing an indexed genome to be used by TopHat/Bowtie. There are two main options in this case: (i) if we are studying a widely used species, we can directly download a pre-built index and use it, (ii) if we are studying a new species, or if we are only interested in a subset of its genome, we can build an indexed genome from scratch. Both of these methods are described here.
  
-### Installing a pre-built index
-All pre-built package directly from the [Bowtie FTP website](ftp://ftp.ccb.jhu.edu/pub/data/bowtie_indexes/). These packages are in compressed and available in *.zip format. You can choose which reference genome (Ensembl, NCBI, or UCSC) we are interested in. For example, you can download the indexed human genome based on Ensembl from ftp://ftp.ccb.jhu.edu/pub/data/bowtie_indexes/GRCh38_no_alt.zip, while the index using USCS genome is available for download from: ftp://ftp.ccb.jhu.edu/pub/data/bowtie_indexes/hg19.ebwt.zip.
+### Installing a Pre-Built Index
+
+All pre-built packages can be installed directly from the [Bowtie FTP website](ftp://ftp.ccb.jhu.edu/pub/data/bowtie_indexes/). These packages are compressed and available in *.zip format. You can choose whichever reference genome (Ensembl, NCBI, or UCSC) is of interest. For example, you can download the indexed human genome based on Ensembl from ftp://ftp.ccb.jhu.edu/pub/data/bowtie_indexes/GRCh38_no_alt.zip, while the index using USCS genome is available for download from ftp://ftp.ccb.jhu.edu/pub/data/bowtie_indexes/hg19.ebwt.zip.
 
 Alternatively, you can download the set of genome sequence indexes provided by Illumina for the RNA-Seq user community. A short list of these indices for Bowtie is summarized in [iGenomes](http://ccb.jhu.edu/software/tophat/igenomes.shtml).
 
 
 ### Building a new index from scratch
-To build an indexed reference genome from scratch, we need two steps: (i) to download the genome in FASTA format, and (ii) to use bowtie-build command to index the genome. Here are more details to follow.
+Building an indexed reference genome from scratch requires two steps: 
+1. Download the genome in FASTA format
+2. Use the `bowtie-build` command to index the genome. More details as follows:
 
 #### Downloading the reference genome
-There are three main sources which you can download reference genomes from: (i) Ensembl, (ii) NCBI, and (iii) UCSC. The choice of which is yours, but here we focus on the genomes downloaded from Ensembl. All different releases for various species are accessible from the [Ensembl FTP website](ftp://ftp.ensembl.org/pub). For the latest FASTA version of the human genome (DNA), you can directly access it from [latest human genome](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/). For  working with the **whole** reference genome based on the GRCh38, you can download [whole human genome](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz). However, the datasets we will analyze in this workshop are sampled from chromosome 21, and we can directly download it from [human chromosome 21](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.21.fa.gz). For simplicity of use, we have also provided the ready for use FASTA file in the [dataset/ngscourse.org/f000_chr21_ref_genome_sequence.fa](https://github.com/shmohammadi86/RNASeq/blob/master/datasets/ngscourse.org/f000_chr21_ref_genome_sequence.fa) directory of this repository.
+There are three main sources from which you can download reference genomes: Ensembl, NCBI, and UCSC. The choice of which is yours, but here we focus on the genomes downloaded from Ensembl. All different releases for various species are accessible from the [Ensembl FTP website](ftp://ftp.ensembl.org/pub). The latest FASTA version of the human genome (DNA) may be directly accessed from [here](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/). For  working with the **whole** reference genome based on the GRCh38, you may download the [whole human genome](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz). However, the datasets we will analyze in this workshop are sampled from chromosome 21, and we can directly download it from [human chromosome 21](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.21.fa.gz). For simplicity of use, we have also provided the ready for use FASTA file in the [dataset/ngscourse.org/f000_chr21_ref_genome_sequence.fa](https://github.com/shmohammadi86/RNASeq/blob/master/datasets/ngscourse.org/f000_chr21_ref_genome_sequence.fa) directory of this repository.
 
 
 #### Indexing the reference genome (bowtie)
