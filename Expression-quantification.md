@@ -7,26 +7,28 @@ In this section we will use the aligned reads in the sorted *bam* format from [t
 
 INSERT GRAPHIC HERE
 
-## A note on count normalization
+## Remarks on Count Normalization
 
-These counts are affected by a number of factors that need to be taken care of before reporting an absolute expression value. Reads per kilobase per million mapped reads (RPKM), or FPKM for paired-end reads, is one such method which corrects for the two most obvious factors affecting the raw number of reads per gene, transcript:
-   1. The total number of reads produced (library size)
-   2. Length of genomic features
+These counts representing the raw number of reads per gene or trancript are affected by a number of factors, most prominently
+1. the total number of reads produced (library size)
+2. the length of genomic features.
 
-However, it does not account for other sources of bias, such as:
-   1. Between sample normalization issue
-   2. Variations in transcript length distribution in the sample
-   3. Coverage dependence on local sequence due to GC content
-   4. Priming and other experimental biases
-   5. Variability in mappability of different regions
+For these reasons, raw counts should not be used to report an absolute expression value, but must first be normalized by the above factors. This can be done using
+1. RPKM: reads per kilobase per million mapped reads
+2. FPKM: fragments per kilobase per million (for paired-end reads)
 
-Another key challenge is the repetitive regions of the genome. It is also noteworthy that when the final goal is to perform differential analysis, raw counts should **not** be transformed into RPKM/FPKM values as this will decrease the power of statistical methods.
+However, this normalization does not account for other sources of bias, such as:
+   1. between-sample normalization issues
+   2. variations in transcript length distribution in the sample
+   3. coverage dependence on local sequence due to GC content
+   4. priming and other experimental biases
+   5. variability in mappability of different regions.
+
+**Important note**: When the final goal is to perform differential analysis, raw counts should *not* be transformed into RPKM/FPKM values as this will decrease the power of statistical methods.
 
 Finally, we will cover a new method called **SCAN/UPC** which in addition to the factors considered in RPKM, it also corrects for the biases due to GC content. Moreover, it fits a Gaussian mixture model and transforms expression values into expression probabilities in each sample, which are more appropriate for further analysis.
 
-
 ## Count reads overlapping with annotation features of interest
-
 
 There are three main ways to count the overlap of reads with genomic features:
 
