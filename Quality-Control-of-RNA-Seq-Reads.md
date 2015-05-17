@@ -95,7 +95,7 @@ In sequencing by synthesis, many identical molecules are sequenced at the same t
 
 FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced in a FastQC report are particularly useful for RNA-Seq datasets.  The plots that many find most useful are shown below. 
 
-### Per-Base Sequence Quality Plots
+#### Per-Base Sequence Quality Plots
 
 These plots allow the user to determine whether data should be trimmed.
 
@@ -105,7 +105,7 @@ These plots allow the user to determine whether data should be trimmed.
 * Bad Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadPerBaseSeqQuality.png)
 
-### Per-Sequence Quality Scores
+#### Per-Sequence Quality Scores
 
 These plots allow the user to look at overall quality of the reads.
 
@@ -115,7 +115,7 @@ These plots allow the user to look at overall quality of the reads.
 * Bad Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadPerSequenceQualityScores.png)
 
-### Overrepresented Sequence Tables
+#### Overrepresented Sequence Tables
 
 These tables allow the user to look for adapter contamination.
 
@@ -126,7 +126,7 @@ These tables allow the user to look for adapter contamination.
 * Bad Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadOverrepresentedSeqs.png)
 
-### 
+### FastQC Example 
 
 To run FastQC on the paired-end adrenal sample, run these commands from the `scripts/QC` directory: 
 
