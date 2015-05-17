@@ -160,11 +160,10 @@ The following options within the command perform various operations on the paire
 Trimming occurs in the order which the steps are specified on the command line. Therefore, if trimming Illumina adapter sequences, specify that at the front of the command before the options begin (i.e. before `LEADING`).
 
 Additional options:
-* `ILLUMINACLIP: \<fastaWithAdaptersEtc\>:\<seed mismatches\>:\<palindrome clip threshold\>:\<simple clip threshold\>
-fastaWithAdaptersEtc`: specifies the path to a fasta file containing all the adapters, PCR sequences etc.  
+* `fastaWithAdaptersEtc`: specifies the path to a fasta file containing all the adapters, PCR sequences etc.  
 * `seedMismatches`: specifies the maximum mismatch count which will still allow a full match to be performed
-palindromeClipThreshold: specifies how accurate the match between the two 'adapter ligated' reads must be for PE palindrome read alignment.
-simpleClipThreshold: specifies how accurate the match between any adapter etc. sequence must be against a read.
+* `palindromeClipThreshold`: specifies how accurate the match between the two 'adapter ligated' reads must be for PE palindrome read alignment.
+* `simpleClipThreshold`: specifies how accurate the match between any adapter etc. sequence must be against a read.
 * `CROP:\<length\>
 length`: The number of bases to keep, from the start of the read.
 * `HEADCROP:\<length\>
