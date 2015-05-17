@@ -15,11 +15,11 @@ There are three main ways to count the number of reads overlapping with genomic 
 2. Use the [cufflinks](http://cole-trapnell-lab.github.io/cufflinks/) within the Tuxedo pipeline
 3. Write and R script using the **summarizeOverlaps** function in the [GenomicRanges](http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package.
 
-### Counting reads with summarizeOverlaps
 ---------------------------------------------------------------------------
-#### Counting modes
 
-** Should we move this to a higher-level? Does it apply to all methods and helps in assessing their differences? **
+## Counting Reads with GenomicsRanges R Package
+
+### Counting modes
 
 Three "modes" of counting are provided to resolve reads that overlap multiple features:
 * "Union"
@@ -33,35 +33,22 @@ The following figure illustrates the effect of these three modes.
 http://www.bioconductor.org/packages/release/bioc/vignettes/GenomicAlignments/inst/doc/summarizeOverlaps.pdf
 [Reference](http://www.bioconductor.org/packages/release/bioc/vignettes/GenomicAlignments/inst/doc/summarizeOverlaps.pdf)
 
-Reads mapped to a genome can be counted with `summarizeOverlaps` function in the GenomicRanges R package. Reads are counted only once; there is no double-counting. 
+Reads mapped to a genome can be counted with `summarizeOverlaps()` function in the `GenomicRanges` R package. Reads are counted only once; there is no double-counting. 
 
-
-#### Workflow
+### Workflow
 
 Load `GenomicFeatures` package, which contains genomic locations of desired features (transcripts, exons, genes, etc.). Extract transcript database information from GTF file. 
 ```
-source("http://bioconductor.org/biocLite.R")
-biocLite("GenomicFeatures")
 library(GenomicFeatures)
 txdb <- makeTxDbFromGFF(file="file.gtf", format="gtf")
 ```
 
-Another way to extract the transcript database information, using a TxDb package specific to the organism. 
-```
-source("http://bioconductor.org/biocLite.R")
-biocLite("TxDb.Mmusculus.UCSC.mm9.knownGene")
-library(TxDb.Mmusculus.UCSC.mm9.knownGene)
-txdb <- TxDb.Hsapiens.UCSC.hg19.knownGene
-```
-
 Load `GenomicRanges` package for read-counting using the `summarizeOverlaps` function. 
 ```
-source("http://bioconductor.org/biocLite.R")
-biocLite("GenomicRanges")
 library(GenomicRanges)
 ```
 
-Define the features, which can be exons, transcripts, genes or any region of interest. In this case, our features are genes.  
+Define the features, which can be exons, transcripts, genes or any region of interest. In this case, our features of interest are genes.  
 ```
 eByg <- exonsBy(txdb, by="gene")
 ```
@@ -81,7 +68,7 @@ genehits <- summarizeOverlaps(features=eByg, reads=aln, mode="Union")
 counts <- assays(genehits)$counts
 ```
 
-### Counting reads using Tuxedo pipeline (CuffQuant/CuffNorm)
+## Counting reads using Tuxedo pipeline (CuffQuant/CuffNorm)
 -------------------------------------------------------------
 
 ![Tuxedo pipeline](http://cole-trapnell-lab.github.io/cufflinks/images/tuxedo_workflow.png)
