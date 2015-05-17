@@ -10,19 +10,19 @@ INSERT GRAPHIC HERE
 ## Remarks on Count Normalization
 
 These counts representing the raw number of reads per gene or trancript are affected by a number of factors, most prominently
-1. the total number of reads produced (library size)
-2. the length of genomic features.
+ 1. the total number of reads produced (library size)
+ 2. the length of genomic features.
 
 For these reasons, raw counts should not be used to report an absolute expression value, but must first be normalized by the above factors. This can be done using
-1. RPKM: reads per kilobase per million mapped reads
-2. FPKM: fragments per kilobase per million (for paired-end reads)
+ 1. RPKM: reads per kilobase per million mapped reads
+ 2. FPKM: fragments per kilobase per million (for paired-end reads)
 
 However, this normalization does not account for other sources of bias, such as:
-   1. between-sample normalization issues
-   2. variations in transcript length distribution in the sample
-   3. coverage dependence on local sequence due to GC content
-   4. priming and other experimental biases
-   5. variability in mappability of different regions.
+ 1. between-sample normalization issues
+ 2. variations in transcript length distribution in the sample
+ 3. coverage dependence on local sequence due to GC content
+ 4. priming and other experimental biases
+ 5. variability in mappability of different regions.
 
 **Important note**: When the final goal is to perform differential analysis, raw counts should *not* be transformed into RPKM/FPKM values as this will decrease the power of statistical methods.
 
