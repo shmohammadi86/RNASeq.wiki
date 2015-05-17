@@ -1,6 +1,6 @@
-In this section, we will begin with *fastq* files that contain raw sequence data, and perform quality control on them. 
+In this section, we will perform quality control on *fastq* files containing raw sequence data; this is the starting point for any RNA-seq data analysis. Examples are demonstrated using truncated adrenal and brain tissue samples. The datasets are paired-end 50bp reads from a region on chromosome 19 (chr19:3000000:3500000) ([dataset link](https://usegalaxy.org/u/jeremy/p/galaxy-rna-seq-analysis-exercise)). 
 
-* [FastQ format](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#fastq-format)
+* [FastQ format](../Quality-Control#fastq-format)
   * [Quality scores](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#quality-scores)
 * [Common problems and their sources](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#common-problems-and-their-sources)
   * [Technical variation](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#technical-variation)
@@ -69,7 +69,7 @@ To identify whether adapter contamination has occurred:
 
 TruSeq2 adapter sequences are generally used in GAII machines and TruSeq3 adapter sequences are used by HiSeq and MiSeq machines, however some researchers specify their own adapters.  
 
-Example of how to identify adapter contaminatin using the TruSeq universal adapter sequence:
+Example of how to identify adapter contamination using the TruSeq universal adapter sequence:
 ```
 grep AATGATACGGCGACCACCGAGATCTACACTCTTTCCCTACACGACGCTCTTCCGATCT /"Temporary Files"/RNASeq/datasets/BodyMap/adrenal_1.fastq | wc -l
 ```
@@ -89,7 +89,11 @@ In sequencing by synthesis, many identical molecules are sequenced at the same t
 
 [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a tool that allows the user to look at the quality of the dataset.
 
-FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced by FastQC are particularly useful for RNA-Seq datasets.  The plots that many find most useful are shown below. 
+[Example of FastQC report from good data](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/good_sequence_short_fastqc.html#M1)
+
+[Example of FastQC report from bad data](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/bad_sequence_fastqc.html)
+
+FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced in a FastQC report are particularly useful for RNA-Seq datasets.  The plots that many find most useful are shown below. 
 
 ### Per-Base Sequence Quality Plots
 
@@ -122,13 +126,9 @@ These tables allow the user to look for adapter contamination.
 * Bad Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadOverrepresentedSeqs.png)
 
-### FastQC Report
+### 
 
-[Example of FastQC report from good data](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/good_sequence_short_fastqc.html#M1)
-
-[Example of FastQC report from bad data](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/bad_sequence_fastqc.html)
-
-Run this from scripts/QC folder: 
+To run FastQC on the paired-end adrenal sample, run these commands from the `scripts/QC` directory: 
 
 ```
 cd /"Temporary Files"/RNASeq/scripts/QC
@@ -142,7 +142,7 @@ This dataset does not appear to need trimming, however it is still not a bad ide
 
 [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) is a program that performs a variety of trimming and filtering procedures for single-end and paired-end data.  It requires Java to run, but is fast and user-friendly.  
 
-Run this from scripts/QC folder:
+To run Trimmomatic on the paired-end adrenal sample, run these commands from the `scripts/QC` directory:
 ```
 mkdir TrimmomaticReads
 
