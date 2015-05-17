@@ -162,14 +162,14 @@ Trimming occurs in the order which the steps are specified on the command line. 
 Additional options:
 * `fastaWithAdaptersEtc`: specifies the path to a fasta file containing all the adapters, PCR sequences etc.  
 * `seedMismatches`: specifies the maximum mismatch count which will still allow a full match to be performed
-* `palindromeClipThreshold`: specifies how accurate the match between the two 'adapter ligated' reads must be for PE palindrome read alignment.
-* `simpleClipThreshold`: specifies how accurate the match between any adapter etc. sequence must be against a read.
+* `palindromeClipThreshold`: specifies how accurate the match between the two 'adapter ligated' reads must be for PE palindrome read alignment
+* `simpleClipThreshold`: specifies how accurate the match between any adapter sequence must be against a read
 * `CROP:\<length\>
-length`: The number of bases to keep, from the start of the read.
+length`: the number of bases to keep, from the start of the read
 * `HEADCROP:\<length\>
-length`: The number of bases to remove from the start of the read.
+length`: the number of bases to remove from the start of the read
 
-## Additional Tools to identify issues in RNA-Seq data:
+## Additional Quality Control Tools
 
 * [FastX-Toolkit](http://hannonlab.cshl.edu/fastx_toolkit/) - A collection of tools for pre-processing and summarizing FASTA/FASTQ files; very fast.  Tools include a FASTQ to FASTA converter, tools to summarize quality data and nucleotide distribution, trimming capabilities, and a barcode splitter.
 * [RSeQC](http://code.google.com/p/rseqc/) - Tools to analyze RNA-Seq experiments in various ways: sequence quality, sequencing depth, strand specificity, GC bias, read distribution over the genome structure and coverage uniformity.  With the use of R, visualization of results can be performed by genome browsers like UCSC, IGB and IGV. 
