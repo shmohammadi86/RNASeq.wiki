@@ -7,27 +7,6 @@ In this section we will use the aligned reads in the sorted *bam* format from [t
 
 INSERT GRAPHIC HERE
 
-## Remarks on Count Normalization
-
-These counts representing the raw number of reads per gene or trancript are affected by a number of factors, most prominently
- 1. the total number of reads produced (library size)
- 2. the length of genomic features.
-
-For these reasons, raw counts should not be used to report an absolute expression value, but must first be normalized by the above factors. This can be done using
- 1. RPKM: reads per kilobase per million mapped reads
- 2. FPKM: fragments per kilobase per million (for paired-end reads)
-
-However, this normalization does not account for other sources of bias, such as:
- 1. between-sample normalization issues
- 2. variations in transcript length distribution in the sample
- 3. coverage dependence on local sequence due to GC content
- 4. priming and other experimental biases
- 5. variability in mappability of different regions.
-
-**Important note**: When the final goal is to perform differential analysis, raw counts should *not* be transformed into RPKM/FPKM values as this will decrease the power of statistical methods.
-
-Finally, we will cover a new method called **SCAN/UPC** which in addition to the factors considered in RPKM, it also corrects for the biases due to GC content. Moreover, it fits a Gaussian mixture model and transforms expression values into expression probabilities in each sample, which are more appropriate for further analysis.
-
 ## Count reads overlapping with annotation features of interest
 
 There are three main ways to count the overlap of reads with genomic features:
@@ -130,11 +109,29 @@ counts <- assays(genehits)$counts
 
 ----
 
+## Remarks on Count Normalization
 
+These counts representing the raw number of reads per gene or trancript are affected by a number of factors, most prominently
+ 1. the total number of reads produced (library size)
+ 2. the length of genomic features.
 
+For these reasons, raw counts should not be used to report an absolute expression value, but must first be normalized by the above factors. This can be done using
+ 1. RPKM: reads per kilobase per million mapped reads
+ 2. FPKM: fragments per kilobase per million (for paired-end reads)
 
-## Going on step further: assigning probability of expression in a given sample 
+However, this normalization does not account for other sources of bias, such as:
+ 1. between-sample normalization issues
+ 2. variations in transcript length distribution in the sample
+ 3. coverage dependence on local sequence due to GC content
+ 4. priming and other experimental biases
+ 5. variability in mappability of different regions.
+
+**Important note**: When the final goal is to perform differential analysis, raw counts should *not* be transformed into RPKM/FPKM values as this will decrease the power of statistical methods.
+
+## Going one step further: assigning probability of expression in a given sample 
 -------------------------------------------------------------------------------
+
+a new method called **SCAN/UPC** which in addition to the factors considered in RPKM, it also corrects for the biases due to GC content. Moreover, it fits a Gaussian mixture model and transforms expression values into expression probabilities in each sample, which are more appropriate for further analysis.
 
 UPC_RNASeq can correct for the GC content and length of each genomic region. Users
 who wish to perform this correction must provide an annotation file. This tab-separated
