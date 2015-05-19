@@ -114,7 +114,7 @@ cuffdiff -o cufflinks f005_chr21_genome_annotation.gtf   sam/f031_case.sam,sam/f
 ## SCAN.UPC Normalization Method
 -------------------------------------------------------------------------------
 
-There is a also a new method called, called (**SCAN.UPC**](http://www.pnas.org/content/110/44/17778.full.pdf), which in addition to the factors considered in RPKM, it also corrects for the biases due to GC content. Moreover, it fits a Gaussian mixture model and transforms expression values into expression probabilities in each sample, which are more appropriate for further analysis.
+There is a also a new method called, called [**SCAN.UPC**](http://www.pnas.org/content/110/44/17778.full.pdf), which in addition to the factors considered in RPKM, it also corrects for the biases due to GC content. Moreover, it fits a Gaussian mixture model and transforms expression values into expression probabilities in each sample, which are more appropriate for further analysis.
 
 UPC_RNASeq can correct for the GC content and length of each genomic region. Users
 who wish to perform this correction must provide an annotation file. This tab-separated
