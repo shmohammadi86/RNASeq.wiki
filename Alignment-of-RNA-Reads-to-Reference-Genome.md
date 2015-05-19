@@ -105,7 +105,7 @@ The bowtie2-build command will read the FASTA file(s) given as the first argumen
 
 **NOTE:** The index needs to be built only once. After that, the indexed reference genome will be used for all the different alignments with Bowtie2.
 
-## Read alignment
+## Read Alignment
 
 All FastQ files for this dataset are stored in the `dataset/workshop/reads` sub-folder. 
 
@@ -137,7 +137,7 @@ CACTTGACAGAAACATAGGTTACACAACAATACAAGAATCACTACGCCAAACTCACCCTGCTCCAAGCTGACTCACCGGG
 +
 2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222
 
-As you can see from the 2nd command, each read contains some additional information attached to it. The overall structure of FastQ file is as follows:
+As you can see, each read contains some additional information attached to it. The overall structure of FastQ file is as follows:
 
 >
 1. Line 1 contains the sequence identifier, which is unique for each read
@@ -182,7 +182,7 @@ for i in {1..3}; do tophat2 -r 300 -o tophat/f02$i\_case_tophat_out   index/f000
 for i in {4..6}; do tophat2 -r 300 -o tophat/f02$i\_cont_tophat_out   index/f000_chr21_ref_genome_sequence   reads/f01$i\_cont_read1.fastq reads/f01$i\_cont_read2.fastq; done
 ```
 
-__REMARK:__ For __paired end__ samples the left and the right files have to be separated using an __space__. If separated by a __coma__, tophat understands the two files contain reads form the same sample sequenced in a __single end__ protocol.
+__REMARK:__ For __paired end__ samples, the left and the right files have to be separated using a __space__. If separated by a __coma__, tophat understands the two files contain reads form the same sample sequenced in a __single end__ protocol.
 
 Among different provided options, *-r* option defines the mate-inner-dist and is used for pair-end reads. It is set based on the experimental setting provided. *-o* option provides the output path for the TopHat results. There are additional parameters that could be passed to the TopHat to optimize its performance:
 
@@ -234,7 +234,7 @@ In addition, we can use **samtools flagstat** to have a summary of alignment sta
 samtools flagstat tophat/f021_case_tophat_out/accepted_hits.bam
 ```
 
-Resulting in:
+This results in:
 
 ```
 13294 + 0 in total (QC-passed reads + QC-failed reads)
@@ -254,15 +254,15 @@ Resulting in:
 
 
 ## Sorting, indexing, and storing alignments
---------------------------------------------------------------------------------
+
 There are two main file formats to store alignments:
 
-1. Sequence Alignment/Map (SAM): is a simple human-readable text format that is produced by many aligners. This format is not ideal for using with other programs, since searching through it is not efficient. Moreover, these files typically are much larger.
-2. Binary SAM (BAM): is a binarized version of the SAM file which is smaller and much easier to automatically search through. It can be sorted based on different criteria (read name, genomic position, etc.) and indexed (to create a corresponding *.bai file) for ease of use.
+1. Sequence Alignment/Map (SAM): a simple human-readable text format that is produced by many aligners. This format is not ideal for using with other programs, since searching through it is not efficient. Moreover, these files typically are much larger.
+2. Binary SAM (BAM): a binarized version of the SAM file which is smaller and much easier to automatically search through. It can be sorted based on different criteria (read name, genomic position, etc.) and indexed (to create a corresponding *.bai file) for ease of use.
 
 For a detailed description of these formats, you can refer to the [Sequence Alignment/Map Format Specification](https://samtools.github.io/hts-specs/SAMv1.pdf).
 
-Different tools might need different "types" of input. For example, the **htseq-count** tool (which is covered in the [Expression quantification module](../Expression-quantification)) requires BAM files __by read names__. On the other hand, the **IGV** visualization tool (which is covered in the [Post-processing module](../Post-processing)) requires the BAM files __by chromosome position__. Finally, we might want to recover the SAM files from the TopHat output. Here we briefly describe how to perform these tasks and store their results separately.
+Different downstream tools might need different "types" of alignment file formats as input. For example, the **htseq-count** tool requires BAM files sorted __by read names__. On the other hand, the **IGV** visualization tool requires the BAM files sorted __by chromosome position__. 
 
 ### Sorting BAM files by read names
 
@@ -282,6 +282,7 @@ for i in {4..6}; do samtools sort -n tophat/f02$i\_cont_tophat_out/accepted_hits
 ```
 
 ### Sorting and indexing BAM files by chromosome position
+
 We can use **samtools** to sort the BAM files __by chromosome position__ (standard/default sorting), and then index them:
 
 ``` bash
