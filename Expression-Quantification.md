@@ -8,13 +8,13 @@ In this section we will use the aligned reads in the sorted *bam* format from [t
 * [Remarks on count normalization](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#remarks-on-count-normalization)
 * [Probabilities](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#going-one-step-further-assigning-probability-of-expression-in-a-given-sample)
 
-INSERT GRAPHIC HERE
-
 ## Read Counting
 
-There are three main ways to count the number of reads overlapping with genomic features of interest:
+![](http://qph.is.quoracdn.net/main-qimg-1bc62876c1aa6acd192c9ad13355f57e?convert_to_webp=true)
 
-1. The `summarizeOverlaps` function in the [GenomicRanges](http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package.
+There are three main tools that allow the quantification of reads that overlap with genomic features of interest:
+
+1. The `summarizeOverlaps()` function in the [GenomicRanges](http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package.
 2. [Cufflinks](http://cole-trapnell-lab.github.io/cufflinks/) within the Tuxedo pipeline
 3. Simple bash scripts to use `htseq-count` in the [HTSeq](http://www-huber.embl.de/HTSeq/doc/overview.html) Python package.
 
@@ -42,13 +42,13 @@ Reads mapped to a genome can be counted with `summarizeOverlaps()` function in t
 
 ### Workflow
 
-Load `GenomicFeatures` package, which contains genomic locations of desired features (transcripts, exons, genes, etc.). Extract transcript database information from GTF file. 
+Load the `GenomicFeatures` package, which contains genomic locations of desired features (transcripts, exons, genes, etc.). Extract transcript database information from GTF file. 
 ```
 library(GenomicFeatures)
 txdb <- makeTxDbFromGFF(file="file.gtf", format="gtf")
 ```
 
-Load `GenomicRanges` package for read-counting using the `summarizeOverlaps` function. 
+Load `GenomicRanges` package, which contains the `summarizeOverlaps()` function to be used for read-counting.
 ```
 library(GenomicRanges)
 ```
@@ -73,12 +73,31 @@ genehits <- summarizeOverlaps(features=eByg, reads=aln, mode="Union")
 counts <- assays(genehits)$counts
 ```
 
-## Counting reads using Tuxedo pipeline (CuffQuant/CuffNorm)
 -------------------------------------------------------------
+## Remarks on Count Normalization
+
+The counts quantified as above represent the raw number of reads per gene or transcript, and may be directly used as input for further studies of differential analysis between groups. However, these raw counts should not be used to report an absolute expression value; this is due to a number of factors that affect the magnitude of raw counts, the most prominent of which are
+ 1. the total number of reads produced (library size)
+ 2. the length of genomic features
+
+For these reasons, raw counts must first be normalized by the above factors. This can be done using
+ 1. RPKM: reads per kilobase per million mapped reads
+ 2. FPKM: fragments per kilobase per million (for paired-end reads)
+
+Note, however, this normalization does not account for other sources of bias, such as the following:
+ 1. between-sample normalization issues
+ 2. variations in transcript length distribution in the sample
+ 3. coverage dependence on local sequence due to GC content
+ 4. priming and other experimental biases
+ 5. variability in mappability of different regions.
+
+**Important note**: When the final goal is to perform differential analysis, raw counts should *not* be transformed into RPKM/FPKM values as this will decrease the power of statistical methods.
+
+## Expression Quantification Using Tuxedo Pipeline (Cuffquant/Cuffnorm)
+
+Within the Tuxedo pipeline, cuffquant and cuffnorm work together to output normalized expression tables. The code is not provided here, but a sample output table is provided below. 
 
 ![Tuxedo pipeline](http://cole-trapnell-lab.github.io/cufflinks/images/tuxedo_workflow.png)
-
-Output table format:
 
 Column | Column name | Example | Description
 --- | --- | --- | --- 
@@ -95,25 +114,6 @@ Column | Column name | Example | Description
 11 | test stat | 0.860902 |The value of the test statistic used to compute significance of the observed change in FPKM 
 12 | p value | 0.389292 | The uncorrected p-value of the test statistic
 13 | q value | 0.985216 | The FDR-adjusted p-value of the test statistic 14 significant no Can be either "yes" or "no", depending on whether p is greater then the FDR after Benjamini-Hochberg correction for multiple-testing
-
-## Remarks on Count Normalization
-
-These counts representing the raw number of reads per gene or trancript are affected by a number of factors, most prominently
- 1. the total number of reads produced (library size)
- 2. the length of genomic features.
-
-For these reasons, raw counts should not be used to report an absolute expression value, but must first be normalized by the above factors. This can be done using
- 1. RPKM: reads per kilobase per million mapped reads
- 2. FPKM: fragments per kilobase per million (for paired-end reads)
-
-However, this normalization does not account for other sources of bias, such as:
- 1. between-sample normalization issues
- 2. variations in transcript length distribution in the sample
- 3. coverage dependence on local sequence due to GC content
- 4. priming and other experimental biases
- 5. variability in mappability of different regions.
-
-**Important note**: When the final goal is to perform differential analysis, raw counts should *not* be transformed into RPKM/FPKM values as this will decrease the power of statistical methods.
 
 ## Going one step further: assigning probability of expression in a given sample 
 -------------------------------------------------------------------------------
