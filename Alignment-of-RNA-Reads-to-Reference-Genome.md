@@ -9,9 +9,10 @@ In this section, we will map the cleaned-up sequencing reads (from fastq files t
   * [Inspecting fastq files](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#inspecting-fastq-files)
   * [Alignment short reads using Tophat](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#aligning-short-reads-using-tophat)
   * [Check mapping logs and metrics](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#check-mapping-logs-and-metrics)
-* [Sorting, indexing, and storing alignments](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#sorting-indexing-and-storing-alignments)
-  * [Sorting BAM files by read names](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#sorting-bam-files-by-read-names)
-  * [Sorting and indexing BAM files by chromosome position](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#sorting-and-indexing-bam-files-by-chromosome-position)
+* [Handling and manipulating SAM/BAM files](Handling and manipulating SAM/BAM files)
+  * [Sorting, indexing, and storing alignments](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#sorting-indexing-and-storing-alignments)
+    * [Sorting BAM files by read names](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#sorting-bam-files-by-read-names)
+    * [Sorting and indexing BAM files by chromosome position](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#sorting-and-indexing-bam-files-by-chromosome-position)
 
 
 ## Overview of Available Methods 
