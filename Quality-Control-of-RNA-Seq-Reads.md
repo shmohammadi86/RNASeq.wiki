@@ -161,7 +161,7 @@ ILLUMINACLIP options:
 ILLUMINACLIP:\<fastaWithAdaptersEtc\>:\<seed mismatches\>:\<palindrome clip
 threshold\>:\<simple clip threshold\> 
 * `fastaWithAdaptersEtc`: specifies the path to TruSeq2-PE.fa, a fasta file containing all the adapters, PCR sequences etc.  
-* `seedMismatches`: specifies the maximum mismatch count which will still allow a full match to be performed
+* `seedMismatches`: specifies the maximum mismatch count which will still allow a full match to be performed (here we allow 2 mismatches in the 'seed' of 16 bases)
 * `palindromeClipThreshold`: specifies how accurate the match between the two 'adapter ligated' reads must be for PE palindrome read alignment
 * `simpleClipThreshold`: specifies how accurate the match between any adapter sequence must be against a read
 
