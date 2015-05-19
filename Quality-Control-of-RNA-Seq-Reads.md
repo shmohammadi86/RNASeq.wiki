@@ -157,13 +157,18 @@ The following options within the command perform various operations on the paire
 * `SLIDINGWINDOW:4:20` will scan the read with a 4-base wide sliding window, cutting when the average quality per base drops below 20
 * `MINLEN:30` will drop reads below the 30 bases long
 
-Trimming occurs in the order which the steps are specified on the command line. Therefore, if trimming Illumina adapter sequences, specify that at the front of the command before the options begin (i.e. before `LEADING`).
-
-Additional options:
-* `fastaWithAdaptersEtc`: specifies the path to a fasta file containing all the adapters, PCR sequences etc.  
+ILLUMINACLIP options:
+ILLUMINACLIP:\<fastaWithAdaptersEtc\>:\<seed mismatches\>:\<palindrome clip
+threshold\>:\<simple clip threshold\> 
+* `fastaWithAdaptersEtc`: specifies the path to TruSeq2-PE.fa, a fasta file containing all the adapters, PCR sequences etc.  
 * `seedMismatches`: specifies the maximum mismatch count which will still allow a full match to be performed
 * `palindromeClipThreshold`: specifies how accurate the match between the two 'adapter ligated' reads must be for PE palindrome read alignment
 * `simpleClipThreshold`: specifies how accurate the match between any adapter sequence must be against a read
+
+The thresholds used are a simplified log-likelihood approach. Each matching base adds just over 0.6, while each mismatch reduces the alignment score by Q/10. Therefore, a perfect match of a 12 base sequence will score just over 7, while 25 bases are needed to score 15. As such we recommend values between 7 - 15 for this parameter. For palindromic matches, a longer alignment is possible - therefore this threshold can be higher, in the range of 30. The 'seed mismatch' parameter is used to make alignments more efficient, specifying the maximum base mismatch count in the 'seed' (16 bases). Typical values here are 1 or 2.
+Trimming occurs in the order which the steps are specified on the command line. Therefore, if trimming Illumina adapter sequences, specify that at the front of the command before the options begin (i.e. before `LEADING`).
+
+Additional options:
 * `CROP:\<length\>
 length`: the number of bases to keep, from the start of the read
 * `HEADCROP:\<length\>
