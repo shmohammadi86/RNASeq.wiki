@@ -1,4 +1,4 @@
-In this section, we will perform differential expression analysis of RNA-seq expression profiles. As input 
+In this section, we will perform differential expression analysis of RNA-seq expression profiles. As input, we will be using the count matrix generated from `summarizeOverlaps()` in the [previous section](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification). 
 
 * [Methods for testing differential expression](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis#methods-for-testing-differential-expression)
 * [edgeR statistical methods](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis#edger-statistical-methods)
