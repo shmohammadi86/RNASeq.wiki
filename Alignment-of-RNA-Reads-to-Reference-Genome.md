@@ -10,6 +10,7 @@ In this section, we will map the cleaned-up sequencing reads (from fastq files t
   * [Alignment short reads using Tophat](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#aligning-short-reads-using-tophat)
   * [Check mapping logs and metrics](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#check-mapping-logs-and-metrics)
 * [Handling and manipulating SAM/BAM files](Handling and manipulating SAM/BAM files)
+  * [Recovering the SAM file](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#recovering-the-sam-file)
   * [Sorting, indexing, and storing alignments](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#sorting-indexing-and-storing-alignments)
     * [Sorting BAM files by read names](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#sorting-bam-files-by-read-names)
     * [Sorting and indexing BAM files by chromosome position](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#sorting-and-indexing-bam-files-by-chromosome-position)
@@ -278,7 +279,7 @@ There are two main file formats to store alignments:
 For a detailed description of these formats, you can refer to the [Sequence Alignment/Map Format Specification](https://samtools.github.io/hts-specs/SAMv1.pdf).
 
 
-### Recover the SAM file
+### Recovering the SAM file
 
 ```
 echo extract SAM files back from BAM files
