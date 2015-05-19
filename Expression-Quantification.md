@@ -1,8 +1,3 @@
-Note to self:
-- mention that don't normalize to FPKM/RPKM for diff expr and why
-- BUT you should normalize if blah blah
-- but we won't go over this (point to resources)
-
 In this section we will use the aligned reads in the sorted *bam* format from [the alignment step](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-reads-to-the-reference-genome) and count the number of reads that are mapped to annotated genomic features. 
 
 INSERT GRAPHIC HERE
