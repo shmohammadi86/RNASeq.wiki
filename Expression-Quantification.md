@@ -95,8 +95,8 @@ Note, however, this normalization does not account for other sources of bias, su
 
 ## Expression Quantification Using Tuxedo Pipeline
 
-Within the Tuxedo pipeline, cuffquant and cuffnorm work together to output count tables as well as normalized expression. The code is not provided here, but a sample output table is provided below. 
-
+Within the Tuxedo pipeline, cuffquant and cuffnorm work together to output count tables as well as normalized expression. In the old framework, the typical work flow was to pass the Tophat alignment thorough cufflinks -> cuffmerge -> cuffdiff. This paradigm is useful when you want to predict de novo transcripts and update your *.GTF files, but you don't *have* to do this. Here, we directly pass the the SAM-converted output of the Tophat through cuffdiff:
+ 
 ![Tuxedo pipeline](http://cole-trapnell-lab.github.io/cufflinks/images/tuxedo_workflow.png)
 
 Column | Column name | Example | Description
