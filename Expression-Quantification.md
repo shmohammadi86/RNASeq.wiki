@@ -5,7 +5,7 @@ In this section we will use the aligned reads in the sorted *bam* format from [t
   * [Counting modes](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#counting-modes)
   * [Workflow](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#workflow)
 * [Remarks on count normalization](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#remarks-on-count-normalization)
-* [Expression quantification using Tuxedo pipeline](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#expression-quantification-using-tuxedo-pipeline-cuffquantcuffnorm)
+* [Expression quantification using Tuxedo pipeline](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#expression-quantification-using-tuxedo-pipeline)
 * [SCAN.UPC normalization method](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#scanupc-normalization-method)
 
 ## Read Counting
