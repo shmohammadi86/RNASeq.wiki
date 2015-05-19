@@ -44,7 +44,7 @@ http://en.wikipedia.org/wiki/FASTQ_format
 ## Common Problems and Their Sources
 
 ####Technical variation 
-Technical variation in RNA-Seq experiments can come from many different sources, such as 
+Technical variation in RNA-Seq experiments can come from many different sources, e.g.
 * differences in RNA yield and quality
 * flow cell/lane effects
 * library preparation batch effects.
