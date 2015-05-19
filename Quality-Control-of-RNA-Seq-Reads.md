@@ -1,4 +1,4 @@
-In this section, we will perform quality control on *fastq* files containing raw sequence data; this is the starting point for any RNA-seq data analysis. Examples are demonstrated using truncated adrenal and brain tissue samples. The datasets are paired-end 50bp reads from a region on chromosome 19 (chr19:3000000:3500000) ([dataset link](https://usegalaxy.org/u/jeremy/p/galaxy-rna-seq-analysis-exercise)). 
+In this section, we will perform quality control on *fastq* files containing raw sequence data; this is the starting point for any RNA-seq data analysis. Examples are demonstrated using truncated adrenal and brain tissue samples. The datasets are paired-end 50bp reads from a region on chromosome 19 (chr19:3000000:3500000) ([more info on dataset](https://usegalaxy.org/u/jeremy/p/galaxy-rna-seq-analysis-exercise)). 
 
 * [FastQ format](../Quality-Control#fastq-format)
   * [Quality scores](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#quality-scores)
@@ -30,7 +30,7 @@ GGGGAATCCGACTGTTTAATTAAAACAAAGCATTGCGATGGTCCCTGCGGATGCTAACGCAATGTGATTTCTGCC
 HHGHHHHHGHEGGGFBHHHFFGD>BGEGGGHBHHHHHHHDBBB>>@3@@ABBCBEBABFBB@B@>=@########
 ```
 
-### Quality Scores
+#### Quality scores
 The Illumina sequencer records a quality score for the fluorescence of each base.  Quality (Phred) scores give the base-calling error probabilities:
 
 ![](http://upload.wikimedia.org/math/5/7/4/57446e5cfc3efb3788ec8fb7cc4f9f16.png)
@@ -41,9 +41,9 @@ where *p* is the probability of an erroneous base call.
 
 http://en.wikipedia.org/wiki/FASTQ_format
 
-## Common problems and their sources
+## Common Problems and Their Sources
 
-###Technical Variation 
+####Technical variation 
 Technical variation in RNA-Seq experiments can come from many different sources, such as 
 * differences in RNA yield and quality
 * flow cell/lane effects
@@ -53,7 +53,7 @@ To minimize effects of technical error, samples should be randomized, RNA carefu
 
 Samples should be multiplexed and pooled in lanes, so that all samples are present in each lane.  If the experiment involves too many samples to do this, a blocked design should be used [(Auer and Doerge, 2010)](http://www.ncbi.nlm.nih.gov/pubmed/20439781).
 
-###Adapter Contamination
+####Adapter contamination
 
 Adapters are used in NGS to allow for 
 * indexing/barcoding (i.e. multiplexing)
@@ -80,12 +80,12 @@ There are a few tools that address adapter contamination issues:
 
 Trimmomatic and cutadapt perform nearly identically in terms of sensitivity, however Trimmomatic is much faster.  For colorspace data, one must use cutadapt.
 
-###Poor Read Quality
+####Poor read quality
 Before alignment of reads to a reference and quantification of reads can begin, we must remove poorly identified bases from our reads.  The base quality often drops towards the end of reads.  This is due to errors accumulating as sequencing by synthesis is performed along the length of the reads.  
 
 In sequencing by synthesis, many identical molecules are sequenced at the same time in a step-wise, synchronous manner, and the 'average' signal is obtained for each cluster of identical molecules.  Error is possible at each step in the process and by the time end of the reads is reached, desynchronization has potentially occurred many times. This leads to greater difficulty in identifying bases at the ends of the reads, prompting the need to trim the ends of reads as a means of quality control [(Fuller el al, 2009)](http://arep.med.harvard.edu/pdf/Fuller_09.pdf).
 
-## FASTQC Tool for Identifying Problems
+## FASTQC for Identifying Problems
 
 [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a tool that allows the user to look at the quality of the dataset.
 
@@ -95,7 +95,7 @@ In sequencing by synthesis, many identical molecules are sequenced at the same t
 
 FastQC was designed for DNA sequence data, not RNA.  Thus, not all the plots produced in a FastQC report are particularly useful for RNA-Seq datasets.  The plots that many find most useful are shown below. 
 
-#### Per-Base Sequence Quality Plots
+#### Per-base sequence quality plots
 
 These plots allow the user to determine whether data should be trimmed.
 
@@ -105,7 +105,7 @@ These plots allow the user to determine whether data should be trimmed.
 * Bad Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadPerBaseSeqQuality.png)
 
-#### Per-Sequence Quality Scores
+#### Per-sequence quality scores
 
 These plots allow the user to look at overall quality of the reads.
 
@@ -115,7 +115,7 @@ These plots allow the user to look at overall quality of the reads.
 * Bad Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadPerSequenceQualityScores.png)
 
-#### Overrepresented Sequence Tables
+#### Overrepresented sequence tables
 
 These tables allow the user to look for adapter contamination.
 
@@ -126,7 +126,7 @@ These tables allow the user to look for adapter contamination.
 * Bad Quality Data:
 ![Pic description](https://github.com/shmohammadi86/RNASeq/blob/master/slides/QC/figures/BadOverrepresentedSeqs.png)
 
-### FastQC Example 
+#### FastQC example 
 
 To run FastQC on the paired-end adrenal sample, run these commands from the `scripts/QC` directory: 
 
@@ -138,7 +138,7 @@ fastqc -o f020_res_fastqc /"Temporary Files"/RNASeq/datasets/BodyMap/adrenal_1.f
 
 This dataset does not appear to need trimming, however it is still not a bad idea to perform trimming and to remove short sequences.  There are some overrepresented sequences, however these do not match to the known adapter sequences.  
 
-## Trimmomatic Tool for Fixing Problems
+## Trimmomatic for Fixing Problems
 
 [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) is a program that performs a variety of trimming and filtering procedures for single-end and paired-end data.  It requires Java to run, but is fast and user-friendly.  
 
