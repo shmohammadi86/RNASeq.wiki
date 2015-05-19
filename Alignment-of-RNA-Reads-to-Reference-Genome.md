@@ -281,6 +281,14 @@ For a detailed description of these formats, you can refer to the [Sequence Alig
 
 ### Recovering the SAM file
 
+Tophat by default converts alignment output to the BAM format. To recover the original SAM file, we can use *samtools view*. To recover the SAM files for the first FastQ file, run:
+
+```
+   samtools view tophat/f021_case_tophat_out/accepted_hits.bam  > sam/f031_case.sam
+```
+
+Or to do the same for all BAM files, run:
+
 ```
 echo extract SAM files back from BAM files
 for i in {1..3}; do 
