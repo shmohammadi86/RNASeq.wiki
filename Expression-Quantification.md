@@ -94,31 +94,22 @@ Note, however, this normalization does not account for other sources of bias, su
 **Important note**: When the final goal is to perform differential analysis, raw counts should *not* be transformed into RPKM/FPKM values as this will decrease the power of statistical methods.
 
 ## Expression Quantification Using Tuxedo Pipeline
+The overall tuxedo workflow is depicted here:
 
-Within the Tuxedo pipeline, cuffquant and cuffnorm work together to output count tables as well as normalized expression. In the old framework, the typical work flow was to pass the Tophat alignment thorough cufflinks -> cuffmerge -> cuffdiff. This paradigm is useful when you want to predict de novo transcripts and update your *.GTF files, but you don't *have* to do this. Here, we directly pass the the SAM-converted output of the Tophat through cuffdiff. To compare two samples, run:
+![Tuxedo pipeline](http://cole-trapnell-lab.github.io/cufflinks/images/tuxedo_workflow.png)
+
+Within the the new pipeline, cuffquant and cuffnorm work together to output count tables as well as normalized expression. In the old framework, the typical work flow was to pass the Tophat alignment thorough cufflinks -> cuffmerge -> cuffdiff. This paradigm is useful when you want to predict de novo transcripts and update your *.GTF files, but you don't *have* to do this. Here, we directly pass the the SAM-converted output of the Tophat through cuffdiff. To compare two samples, run:
 
 ```
 cuffdiff -o cufflinks f005_chr21_genome_annotation.gtf   sam/f031_case.sam   sam/f034_cont.sam
 ```
  
+or for multiple sampleS:
 
-![Tuxedo pipeline](http://cole-trapnell-lab.github.io/cufflinks/images/tuxedo_workflow.png)
+````
+cuffdiff -o cufflinks f005_chr21_genome_annotation.gtf   sam/f031_case.sam,sam/f032_case.sam,sam/f033_case.sam   sam/f034_cont.sam,sam/f035_cont.sam,sam/f036_cont.sam
+```
 
-Column | Column name | Example | Description
---- | --- | --- | --- 
-1 | Tested id |  XLOC_000001 | A unique identifier describing the transcipt, gene, primary transcript, or CDS being tested
-2 | gene id |  XLOC_000001 | A unique identifier describing the transcipt, gene, primary transcript, or CDS being tested
-3 | gene | Lypla1 | The gene_name(s) or gene_id(s) being tested
-4 | locus | chr1:4797771-4835363 | Genomic coordinates for easy browsing to the genes or transcripts being tested.
-5 | sample 1 | Liver | Label (or number if no labels provided) of the first sample being tested 
-6 | sample 2 | Brain | Label (or number if no labels provided) of the second sample being tested
-7 | Test status | NOTEST | Can be one of OK (test successful), NOTEST (not enough alignments for testing), LOWDATA (too complex or shallowly sequenced), HIDATA (too many fragments in locus), or FAIL, when an ill-conditioned covariance matrix or other numerical exception prevents testing. 
-8 | FPKMx | 8.01089 | FPKM of the gene in sample x
-9 | FPKMy | 8.551545 | FPKM of the gene in sample y 
-10 | log2(y/x) | 0.06531 | The (base 2) log of the fold change y/x
-11 | test stat | 0.860902 |The value of the test statistic used to compute significance of the observed change in FPKM 
-12 | p value | 0.389292 | The uncorrected p-value of the test statistic
-13 | q value | 0.985216 | The FDR-adjusted p-value of the test statistic 14 significant no Can be either "yes" or "no", depending on whether p is greater then the FDR after Benjamini-Hochberg correction for multiple-testing
 
 ## SCAN.UPC Normalization Method
 -------------------------------------------------------------------------------
