@@ -54,6 +54,8 @@ if [ ! -d bam_sorted_indexed ]; then
    mkdir bam_sorted_indexed
 fi
 ```
+
+------------------------
 ## Preparing an Indexed Reference Genome
 
 The first step in using any alignment method is to prepare an *index* for the reference genome under study. 
@@ -105,6 +107,7 @@ The bowtie2-build command will read the FASTA file(s) given as the first argumen
 
 **NOTE:** The index needs to be built only once. After that, the indexed reference genome will be used for all the different alignments with Bowtie2.
 
+------------------------
 ## Read Alignment
 
 All FastQ files for this dataset are stored in the `dataset/workshop/reads` sub-folder. 
@@ -252,7 +255,7 @@ This results in:
 0 + 0 with mate mapped to a different chr (mapQ>=5)
 ```
 
-
+------------------------
 ## Sorting, indexing, and storing alignments
 
 There are two main file formats to store alignments:
