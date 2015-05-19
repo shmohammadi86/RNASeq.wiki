@@ -30,7 +30,7 @@ Among these tools, TopHat/Bowtie has been used extensively and been chosen for t
 ## Setup
 Before we run other experiments, we need to setup the environment. The following lines ensure that everything is in the right place:
 
-``` 
+```bash 
 # Change to dataset folder
 cd dataset/workshop
 
