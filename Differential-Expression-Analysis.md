@@ -1,9 +1,39 @@
-In this section, we will perform differential expression analysis of RNA-seq expression profiles. 
+In this section, we will perform differential expression analysis of RNA-seq expression profiles. As input 
 
-_Input:_ count matrix
-_Output:_ 
+## edgeR Statistical Methods
 
-## edgeR
+The edgeR package implements exact statistical methods for multigroup experiments developed
+by Robinson and Smyth [2007](http://www.ncbi.nlm.nih.gov/pubmed/17881408) and [2008](http://www.ncbi.nlm.nih.gov/pubmed/17881408). edgeR can be applied to differential expression at the gene, exon, transcript or tag level, i.e. the read counts it takes as input may be summarized by any genomic feature.
+
+http://www.bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf
+
+#### Normalization for RNA composition
+
+One important technical artifact that could affect tests for differential expression is **RNA composition**. There are cases when a small number of genes are very highly expressed in one sample, but not in another. The highly expressed genes can consume a substantial proportion of the total library size, causing the remaining genes to be under-sampled in that sample. Unless this RNA composition effect is adjusted for, the remaining genes may falsely
+appear to be down-regulated in that sample
+
+The `calcNormFactors()` function normalizes for RNA composition by finding a set of scaling factors for the library sizes that minimize the log-fold changes between the samples for most genes. We multiply the scaling factors by the original library size, to get an effective library size. This effective library size replaces the original library size in all downstream analyses.
+
+#### Negative Binomial models
+
+Since the data are presented as counts (of raw reads mapping to a genomic feature), they may be naively modeled as following a Poisson distribution. However, the Poisson distribution imposes a constraint that the variance of the data should be equal to the mean. This is not the case in many contexts, particularly for RNA-Seq data, in which the variance is often much higher than the mean. 
+
+In these cases, it is natural to introduce an **overdispersion** parameter (often just called the dispersion parameter), a scaling factor on the usual Poisson variance. The Negative Binomial distribution is used as a much better alternative to the Poisson distribution when the data are counts and overdispersion is expected. 
+
+#### Dispersion parameter estimation
+
+The accurate, robust estimation of the dispersion parameter of the Negative Binomial model is a challenging statistical problem, with different methods using different estimation strategies. 
+
+In RNA-seq differential expression analysis, a dispersion parameter for each gene must be estimated. edgeR first uses the `estimateCommonDisp()` function to estimate a common dispersion parameter over all the genes by using a quantile-adjusted conditional maximum likelihood (qCML) method on "pseudo-counts" which assume common library sizes (details may be found in the [two](http://www.ncbi.nlm.nih.gov/pubmed/17881408) [references](http://www.ncbi.nlm.nih.gov/pubmed/17881408)). 
+
+Once the common dispersion has been estimated, the genewise (or tagwise, as the edgeR package calls it) dispersions are estimated (via the `estimateTagwiseDisp()` function) by "shrinking" their estimates towards the common dispersion using an empirical Bayes method. 
+
+#### Testing for differentially expressed genes
+
+Once the Negative Binomial models are fitted and dispersion estimates are obtained for each gene, we can proceed with testing procedures for determining differential expression using an exact test to directly calculate p-values. The exact test for the negative binomial distribution has strong parallels with [Fisher’s exact test](http://en.wikipedia.org/wiki/Fisher%27s_exact_test).
+
+--------------------------------------------------
+## edgeR Workflow
 
 Clean the working space, and load the library.
 ``` 
@@ -28,21 +58,7 @@ data <- DGEList(counts=data, group=grps)
 dim(data)
 ```
 
-Filter out very lowly expressed tags, keeping genes that are expressed at a reasonable
-level in at least one treatment condition. Since the smallest group size is three, we keep
-genes that achieve at least one count per million (cpm) in at least three samples.
-```
-keep <- rowSums(cpm(data)>1) >= 3
-data <- data[keep,]
-dim(data)
-```
-
-Recompute the library sizes.
-```
-data$samples$lib.size <- colSums(data$counts)
-```
-
-Compute effective library sizes using TMM normalization.
+Compute effective library sizes that adjust for RNA composition. 
 ```
 data <-  calcNormFactors(data)
 data$samples
@@ -53,7 +69,7 @@ An MDS plots shows "distances" between the samples, in terms of biological coeff
 plotMDS(data)
 ```
 
-The common dispersion estimates the overall BCV of the dataset, averaged over all genes.
+The common dispersion estimates the overall dispersion of the dataset, averaged over all genes.
 ```
 data <- estimateCommonDisp(data, verbose=TRUE)
 ```
