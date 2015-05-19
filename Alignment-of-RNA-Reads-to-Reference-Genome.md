@@ -82,9 +82,9 @@ Building an indexed reference genome from scratch requires two steps:
 #### Downloading the reference genome
 There are three main sources from which you can download reference genomes: Ensembl, NCBI, and UCSC. Here we focus on the genomes downloaded from Ensembl. All different releases for various species are accessible from the [Ensembl FTP website](ftp://ftp.ensembl.org/pub). The latest FASTA version of the human genome (DNA) may be directly accessed from [here](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/). 
 
-For  working with the **whole** reference genome based on the GRCh38, you may download the [whole human genome](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz). However, the datasets we will analyze in this workshop are sampled from chromosome 21, and we can directly download that subset of the reference genome [here](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.21.fa.gz). 
+The **whole** reference genome based on the GRCh38 may be downloaded [here](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz). However, the datasets we will analyze in this workshop are sampled from chromosome 21, and we can directly download that subset of the reference genome [here](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.21.fa.gz). 
 
-For the purposes of the workshop, we have provided the ready-for-use FASTA file (`f000_chr21_ref_genome_sequence.fa`) in the [dataset/workshop](https://github.com/shmohammadi86/RNASeq/blob/master/datasets/ngscourse.org/f000_chr21_ref_genome_sequence.fa) directory of this repository.
+For the purposes of the workshop, we have provided the ready-for-use FASTA file (`f000_chr21_ref_genome_sequence.fa`) in the `dataset/workshop` directory of this repository.
 
 
 #### Indexing the reference genome (bowtie)
