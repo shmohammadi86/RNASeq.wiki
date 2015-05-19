@@ -56,11 +56,17 @@ fi
 ```
 ## Preparing an Indexed Reference Genome
 
-The first step in using any alignment method is to prepare an *index* for the reference genome under study. While traditional sequence alignment methods such as the **Smith-Waterman (SW) algorithm** and **BLAST** have been traditionally used to align DNA/protein sequences to find functional orthologs, they are poor choices for aligning large number of short reads to a reference genome, both due to memory requirements as well as the alignment speed. 
+The first step in using any alignment method is to prepare an *index* for the reference genome under study. 
+
+While traditional sequence alignment methods such as the **Smith-Waterman (SW) algorithm** and **BLAST** have been traditionally used to align DNA/protein sequences to find functional orthologs, they are poor choices for aligning large number of short reads to a reference genome, both due to memory requirements as well as poor alignment speed. 
 
 As such, new data structures have been specifically developed for this task. **Burrows-Wheeler Transform (BWT)** algorithm is one such alternative which has much faster speed than BLAST, but has lower sensitivity. **Suffix Arrays (SA) algorithm** is another alternative which has higher performance than BWT, but has higher memory requirements. 
 
-When we *index* a reference genome, depending on the aligner, it typically constructs one of these two data structures and stores it in a format that is proper for its internal use. Here, we focus on preparing an indexed genome to be used by TopHat/Bowtie. There are two main options in this case: (i) if we are studying a widely used species, we can directly download a pre-built index and use it, (ii) if we are studying a new species, or if we are only interested in a subset of its genome, we can build an indexed genome from scratch. Both of these methods are described here.
+When we *index* a reference genome, the aligner typically constructs one of these two data structures and stores it in a format that is proper for its internal use. Here, we focus on preparing an indexed genome to be used by TopHat/Bowtie. There are two main options in this case: 
+* If we are studying a widely used species, we can directly download a pre-built index 
+* If we are studying a new species, or if we are only interested in a subset of its genome, we can build an indexed genome from scratch. 
+
+Both of these methods are described below.
  
 ### Installing a pre-built index
 
@@ -74,7 +80,11 @@ Building an indexed reference genome from scratch requires two steps:
  2. Use the `bowtie-build` command to index the genome. More details as follows:
 
 #### Downloading the reference genome
-There are three main sources from which you can download reference genomes: Ensembl, NCBI, and UCSC. Here we focus on the genomes downloaded from Ensembl. All different releases for various species are accessible from the [Ensembl FTP website](ftp://ftp.ensembl.org/pub). The latest FASTA version of the human genome (DNA) may be directly accessed from [here](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/). For  working with the **whole** reference genome based on the GRCh38, you may download the [whole human genome](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz). However, the datasets we will analyze in this workshop are sampled from chromosome 21, and we can directly download it from [human chromosome 21](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.21.fa.gz). For simplicity of use, we have also provided the ready for use FASTA file in the [dataset/ngscourse.org/f000_chr21_ref_genome_sequence.fa](https://github.com/shmohammadi86/RNASeq/blob/master/datasets/ngscourse.org/f000_chr21_ref_genome_sequence.fa) directory of this repository.
+There are three main sources from which you can download reference genomes: Ensembl, NCBI, and UCSC. Here we focus on the genomes downloaded from Ensembl. All different releases for various species are accessible from the [Ensembl FTP website](ftp://ftp.ensembl.org/pub). The latest FASTA version of the human genome (DNA) may be directly accessed from [here](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/). 
+
+For  working with the **whole** reference genome based on the GRCh38, you may download the [whole human genome](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz). However, the datasets we will analyze in this workshop are sampled from chromosome 21, and we can directly download that subset of the reference genome [here](ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.21.fa.gz). 
+
+For the purposes of the workshop, we have provided the ready-for-use FASTA file (`f000_chr21_ref_genome_sequence.fa`) in the [dataset/workshop](https://github.com/shmohammadi86/RNASeq/blob/master/datasets/ngscourse.org/f000_chr21_ref_genome_sequence.fa) directory of this repository.
 
 
 #### Indexing the reference genome (bowtie)
