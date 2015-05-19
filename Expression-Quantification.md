@@ -95,7 +95,7 @@ Note, however, this normalization does not account for other sources of bias, su
 
 ## Expression Quantification Using Tuxedo Pipeline
 
-Within the Tuxedo pipeline, cuffquant and cuffnorm work together to output normalized expression tables. The code is not provided here, but a sample output table is provided below. 
+Within the Tuxedo pipeline, cuffquant and cuffnorm work together to output count tables as well as normalized expression. The code is not provided here, but a sample output table is provided below. 
 
 ![Tuxedo pipeline](http://cole-trapnell-lab.github.io/cufflinks/images/tuxedo_workflow.png)
 
@@ -115,10 +115,10 @@ Column | Column name | Example | Description
 12 | p value | 0.389292 | The uncorrected p-value of the test statistic
 13 | q value | 0.985216 | The FDR-adjusted p-value of the test statistic 14 significant no Can be either "yes" or "no", depending on whether p is greater then the FDR after Benjamini-Hochberg correction for multiple-testing
 
-## Going one step further: assigning probability of expression in a given sample 
+## SCAN.UPC Normalization Method
 -------------------------------------------------------------------------------
 
-a new method called **SCAN/UPC** which in addition to the factors considered in RPKM, it also corrects for the biases due to GC content. Moreover, it fits a Gaussian mixture model and transforms expression values into expression probabilities in each sample, which are more appropriate for further analysis.
+A new method called **SCAN.UPC** which in addition to the factors considered in RPKM, it also corrects for the biases due to GC content. Moreover, it fits a Gaussian mixture model and transforms expression values into expression probabilities in each sample, which are more appropriate for further analysis.
 
 UPC_RNASeq can correct for the GC content and length of each genomic region. Users
 who wish to perform this correction must provide an annotation file. This tab-separated
