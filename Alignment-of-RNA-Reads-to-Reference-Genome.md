@@ -44,6 +44,11 @@ if [ ! -d tophat ]; then
    mkdir tophat
 fi
 
+# To store sam files
+if [ ! -d sam ]; then
+   mkdir sam
+fi
+
 # To store bam files sorted by name
 if [ ! -d bam_name_sorted ]; then
    mkdir bam_name_sorted
@@ -52,6 +57,11 @@ fi
 # To store bam files sorted by position and indexed
 if [ ! -d bam_sorted_indexed ]; then
    mkdir bam_sorted_indexed
+fi
+
+# To store bam files sorted by position and indexed
+if [ ! -d cufflinks ]; then
+   mkdir cufflinks
 fi
 ```
 
