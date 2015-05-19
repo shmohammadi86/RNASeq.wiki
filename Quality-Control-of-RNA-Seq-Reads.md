@@ -1,13 +1,13 @@
 In this section, we will perform quality control on *fastq* files containing raw sequence data; this is the starting point for any RNA-seq data analysis. Examples are demonstrated using truncated adrenal and brain tissue samples. The datasets are paired-end 50bp reads from a region on chromosome 19 (chr19:3000000:3500000) ([more info on dataset](https://usegalaxy.org/u/jeremy/p/galaxy-rna-seq-analysis-exercise)). 
 
-* [FastQ format](../Quality-Control#fastq-format)
-  * [Quality scores](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#quality-scores)
-* [Common problems and their sources](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#common-problems-and-their-sources)
-  * [Technical variation](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#technical-variation)
-  * [Adapter contamination](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#adapter-contamination)
-  * [Poor read quality](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#poor-read-quality)
-* [Identifying problems (FastQC)](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#identifying-problems-fastqc)
-* [Fixing problems (Trimmomatic)](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control#fixing-problems-trimmomatic)
+* [FastQ format](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control-of-RNA-Seq-Reads#fastq-format)
+  * [Quality scores](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control-of-RNA-Seq-Reads#quality-scores)
+* [Common problems and their sources](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control-of-RNA-Seq-Reads#common-problems-and-their-sources)
+  * [Technical variation](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control-of-RNA-Seq-Reads#technical-variation)
+  * [Adapter contamination](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control-of-RNA-Seq-Reads#adapter-contamination)
+  * [Poor read quality](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control-of-RNA-Seq-Reads#poor-read-quality)
+* [FastQC for identifying problems](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control-of-RNA-Seq-Reads#fastqc-for-identifying-problems)
+* [Trimmomatic for fixing problems](https://github.com/shmohammadi86/RNASeq/wiki/Quality-Control-of-RNA-Seq-Reads#trimmomatic-for-fixing-problems)
 
 ##FastQ Format
 
@@ -44,7 +44,7 @@ http://en.wikipedia.org/wiki/FASTQ_format
 ## Common Problems and Their Sources
 
 ####Technical variation 
-Technical variation in RNA-Seq experiments can come from many different sources, e.g.
+Technical variation in RNA-Seq experiments can come from many different sources, such as 
 * differences in RNA yield and quality
 * flow cell/lane effects
 * library preparation batch effects.
