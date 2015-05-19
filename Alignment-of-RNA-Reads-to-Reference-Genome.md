@@ -1,4 +1,4 @@
-In this section we will. Examples will be performed on blah blah blah. 
+In this section, we will map the cleaned-up sequencing reads (from fastq files that have already undergone quality control) to appropriate regions on the reference genome. From this point forward, we will be using ...
 
 * [Overview of available methods](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#overview-of-available-methods)
 * [Setup](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-Reads-to-Reference-Genome#setup)
