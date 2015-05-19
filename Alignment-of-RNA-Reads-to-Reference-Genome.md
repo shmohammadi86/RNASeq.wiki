@@ -87,14 +87,14 @@ The **whole** reference genome based on the GRCh38 may be downloaded [here](ftp:
 For the purposes of the workshop, we have provided the ready-for-use FASTA file (`f000_chr21_ref_genome_sequence.fa`) in the `dataset/workshop` directory of this repository.
 
 
-#### Indexing the reference genome (bowtie)
-To index a reference genome in FASTA format, we will use the *bowtie2-build* command. Make sure you have bowtie binary files in your search paths before running any of the commands here. Then, go to the folder containing the genome to index the genome as follows (assuming you are already in the root folder of this repository):
+#### Indexing the reference genome (bowtie2)
+To index a reference genome in FASTA format, we will use the `bowtie2-build` command. Make sure you have bowtie binary files in your search paths before running any of the commands here. Then, go to the folder containing the FASTA file (`dataset/workshop`) to index the genome as follows:
 
 ``` bash
 bowtie2-build f000_chr21_ref_genome_sequence.fa index/f000_chr21_ref_genome_sequence
 ```
 
-Or if you want to directly index the genome from Ensembl, use the following commands in bash:
+Alternatively, if you want to directly index the genome from Ensembl, use the following commands in bash:
 
 ``` bash
 wget ftp://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.21.fa.gz
@@ -103,36 +103,27 @@ bowtie2-build Homo_sapiens.GRCh38.dna.chromosome.21.fa index/Homo_sapiens.GRCh37
 ```
 The bowtie2-build command will read the FASTA file(s) given as the first argument (separated by comma if more than one), create some *.bt2 files and store them in the index folder that we just created, and prefix them according to the parameter passed to it after the output folder path.
 
-**NOTE:** The index must created only once, it will be used for all the different alignments with Bowtie2.
-
-
+**NOTE:** The index needs to be built only once. After that, the indexed reference genome will be used for all the different alignments with Bowtie2.
 
 ## Read alignment
---------------------------------------------------------------------------------
 
+All FastQ files for this dataset are stored in the `dataset/workshop/reads` sub-folder. 
 
 ### Inspecting FastQ files
 
-All FastQ files for this dataset are stored in the *reads* sub-folder. 
+Count the number of lines:
 
 ``` bash
-# Counts the number of lines
 echo Count of lines: `wc -l reads/f011_case_read1.fastq`
-
-# show first 3 reads and their quality scores
-head -n 12 reads/f011_case_read1.fastq
-
-# show only the first 3 reads (no meta-data)
-head -n 12 reads/f011_case_read1.fastq | awk ' NR % 4 == 2 { print; }'
- 
-# compute the average length of the reads
-awk ' NR % 4 == 2 { thislen=length($0); totlen+=thislen } END { printf("average read length: %d bases \n", 4*totlen/NR); }' reads/f011_case_read1.fastq
 ```
-
-Output of 1st command:
+Output:
 > Count of lines: 40000 reads/f011_case_read1.fastq
 
-Output of 2nd command:
+Show the first 3 reads and their quality scores:
+```
+head -n 12 reads/f011_case_read1.fastq
+```
+Output:
 >@ENST00000286800_14324_14637_0_1_0_0_1:0:0_1:0:0_0/1
 AGGAAAAAAAAAAGGTCCATGCATGATTTTCATGCTATCTGCCACCGCCGATGAAACAAAACAGTCCTCTCGTTCAAAGGGATGGACACGTCTTACGTAG
 +
@@ -146,14 +137,6 @@ CACTTGACAGAAACATAGGTTACACAACAATACAAGAATCACTACGCCAAACTCACCCTGCTCCAAGCTGACTCACCGGG
 +
 2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222
 
-Output of 3rd command:
-> AGGAAAAAAAAAAGGTCCATGCATGATTTTCATGCTATCTGCCACCGCCGATGAAACAAAACAGTCCTCTCGTTCAAAGGGATGGACACGTCTTACGTAG
-CATATACTCTCAAGGGGAAGGCCAACTTGCTTCAGACTTGTTCATACACAGTGGGTGGTGGCTGCCCACATTAGCTAGACAAGCCCTGCACTAGGCTCAG
-CACTTGACAGAAACATAGGTTACACAACAATACAAGAATCACTACGCCAAACTCACCCTGCTCCAAGCTGACTCACCGGGAGCCTTTCTTCCCTAAGCTT
-
-Output of 4th command:
-> awk ' NR % 4 == 2 { thislen=length($0); totlen+=thislen } END { printf("average read length: %d bases \n", 4*totlen/NR); }' reads/f011_case_read1.fastq
-
 As you can see from the 2nd command, each read contains some additional information attached to it. The overall structure of FastQ file is as follows:
 
 >
@@ -161,6 +144,24 @@ As you can see from the 2nd command, each read contains some additional informat
 2. Line 2 is DNA sequence
 3. Line 3 is usually unused and either has “+” or a repeat of the sequence ID
 4. Line 4 is the Phred quality score in ASCII format, which is often specially formatted depending on the sequencing platform
+
+Show only the first 3 reads (no meta-data):
+```
+head -n 12 reads/f011_case_read1.fastq | awk ' NR % 4 == 2 { print; }'
+```
+
+Output:
+> AGGAAAAAAAAAAGGTCCATGCATGATTTTCATGCTATCTGCCACCGCCGATGAAACAAAACAGTCCTCTCGTTCAAAGGGATGGACACGTCTTACGTAG
+CATATACTCTCAAGGGGAAGGCCAACTTGCTTCAGACTTGTTCATACACAGTGGGTGGTGGCTGCCCACATTAGCTAGACAAGCCCTGCACTAGGCTCAG
+CACTTGACAGAAACATAGGTTACACAACAATACAAGAATCACTACGCCAAACTCACCCTGCTCCAAGCTGACTCACCGGGAGCCTTTCTTCCCTAAGCTT
+
+Compute the average length of the reads:
+```
+awk ' NR % 4 == 2 { thislen=length($0); totlen+=thislen } END { printf("average read length: %d bases \n", 4*totlen/NR); }' reads/f011_case_read1.fastq
+```
+
+Output:
+> awk ' NR % 4 == 2 { thislen=length($0); totlen+=thislen } END { printf("average read length: %d bases \n", 4*totlen/NR); }' reads/f011_case_read1.fastq
 
 ###  Aligning short reads using TopHat
 
