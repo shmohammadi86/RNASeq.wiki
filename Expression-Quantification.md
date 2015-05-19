@@ -60,17 +60,22 @@ eByg <- exonsBy(txdb, by="gene")
 
 Create list of .bam files to work with. 
 ```
-bamdir <- "pathToBAMFiles"
-bamfiles  <- list.files(bamdir, ".bam$", full=TRUE)
-names(bamfiles) <- sub("\\..*", "", basename(bamfiles)) 
-fl = bamfiles[1]
-aln <- readGappedAlignments(fl)   
+bamdir <- "bam_sorted_indexed"
+fls <- BamFileList(dir(bamdir, ".bam$", full = TRUE)) #GenomicAlignment
+names(fls) <- basename(names(fls))  
 ```
 
-Count reads mapping to genes. 
+Count reads mapping to genes.
 ```
 genehits <- summarizeOverlaps(features=eByg, reads=aln, mode="Union")
+```
+
+Extract the count matrix and label the columns.
+```
 counts <- assays(genehits)$counts
+counts <- as.data.frame(counts)
+names(counts) <- c("g031_case", "g032_case",  "g033_case", "g034_cont", "g035_c\
+ont", "g036_cont")
 ```
 
 -------------------------------------------------------------
