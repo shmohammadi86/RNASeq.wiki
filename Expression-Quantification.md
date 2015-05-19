@@ -15,7 +15,7 @@ In this section we will use the aligned reads in the sorted *bam* format from [t
 There are three main tools that allow the quantification of reads that overlap with genomic features of interest:
 
 1. The `summarizeOverlaps()` function in the [GenomicRanges](http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package.
-2. [Cufflinks](http://cole-trapnell-lab.github.io/cufflinks/) within the Tuxedo pipeline
+2. [Cuffquant/cuffnorm](http://cole-trapnell-lab.github.io/cufflinks/) within the Tuxedo pipeline
 3. Simple bash scripts to use `htseq-count` in the [HTSeq](http://www-huber.embl.de/HTSeq/doc/overview.html) Python package.
 
 Due to time, we will focus on option 1, the `summarizeOverlaps()` function in the GenomicsRanges R package. 
@@ -93,7 +93,7 @@ Note, however, this normalization does not account for other sources of bias, su
 
 **Important note**: When the final goal is to perform differential analysis, raw counts should *not* be transformed into RPKM/FPKM values as this will decrease the power of statistical methods.
 
-## Expression Quantification Using Tuxedo Pipeline (Cuffquant/Cuffnorm)
+## Expression Quantification Using Tuxedo Pipeline
 
 Within the Tuxedo pipeline, cuffquant and cuffnorm work together to output normalized expression tables. The code is not provided here, but a sample output table is provided below. 
 
