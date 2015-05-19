@@ -317,3 +317,17 @@ for i in {4..6}; do
     samtools index bam_sorted_indexed/g03$i\_cont_sorted_n.bam;
 done
 ```
+
+### Recover the SAM file
+
+'''
+echo extract SAM files back from BAM files
+for i in {1..3}; do 
+   samtools view tophat/f02$i\_case_tophat_out/accepted_hits.bam  > sam/f03$i\_case.sam
+done
+
+for i in {4..6}; do 
+	samtools view tophat/f02$i\_cont_tophat_out/accepted_hits.bam  > sam/f03$i\_cont.sam
+done
+
+'''
