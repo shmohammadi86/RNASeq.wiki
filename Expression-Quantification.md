@@ -14,11 +14,11 @@ INSERT GRAPHIC HERE
 
 There are three main ways to count the number of reads overlapping with genomic features of interest:
 
-1. Write simple bash scripts to use **htseq-count** in the [HTSeq](http://www-huber.embl.de/HTSeq/doc/overview.html) Python package.
-2. Use the [cufflinks](http://cole-trapnell-lab.github.io/cufflinks/) within the Tuxedo pipeline
-3. Write and R script using the **summarizeOverlaps** function in the [GenomicRanges](http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package.
+1. The `summarizeOverlaps` function in the [GenomicRanges](http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package.
+2. [Cufflinks](http://cole-trapnell-lab.github.io/cufflinks/) within the Tuxedo pipeline
+3. Simple bash scripts to use `htseq-count` in the [HTSeq](http://www-huber.embl.de/HTSeq/doc/overview.html) Python package.
 
-In this section, due to time, we will be using the 
+Due to time, we will focus on option 1, the `summarizeOverlaps()` function in the GenomicsRanges R package. 
 
 ---------------------------------------------------------------------------
 
