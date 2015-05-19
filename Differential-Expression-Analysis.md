@@ -1,5 +1,24 @@
 In this section, we will perform differential expression analysis of RNA-seq expression profiles. As input 
 
+* [Methods for testing differential expression](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis#methods-for-testing-differential-expression)
+* [edgeR statistical methods](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis#edger-statistical-methods)
+  * [Normalization for RNA composition](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis#normalization-for-rna-composition)
+  * [Negative Binomial models](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis#negative-binomial-models)
+  * [Dispersion parameter estimation](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis#dispersion-parameter-estimation)
+  * [Testing for differentially expressed genes](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis#testing-for-differentially-expressed-genes)
+* [edgeR workflow](https://github.com/shmohammadi86/RNASeq/wiki/Differential-Expression-Analysis#edger-workflow)
+
+## Methods for Testing Differential Expression
+
+There are many methods to choose from for testing genewise differential expression between groups. The most commonly used include:
+* edgeR R package
+* DESeq2 R package
+* Cuffdiff in the Tuxedo pipeline
+
+In addition, there are numerous other R packages such as limmaVoom, baySeq, PoissonSeq - all with different strengths and drawbacks. A comprehensive evaluation of these different methods may be found in ([this reference](http://www.genomebiology.com/content/pdf/gb-2013-14-9-r95.pdf)). 
+
+For this workshop we will be using edgeR, as it performs well, is highly popular, and easy to implement. 
+
 ## edgeR Statistical Methods
 
 The edgeR package implements exact statistical methods for multigroup experiments developed
@@ -96,4 +115,3 @@ touse <- padj < 0.05
 table (touse)
 res[touse,]$table
 ```
-
