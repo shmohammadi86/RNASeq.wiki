@@ -290,7 +290,7 @@ for i in {4..6}; do
 done
 ```
 
-### Sort, index, and store BAM files
+### Sorting, indexing, and storing alignments
 
 Different downstream tools might need different "types" of alignment file formats as input. For example, the **htseq-count** tool requires BAM files sorted __by read names__. On the other hand, the **IGV** visualization tool requires the BAM files sorted __by chromosome position__. 
 
