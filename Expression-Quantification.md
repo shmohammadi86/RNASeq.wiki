@@ -1,5 +1,13 @@
 In this section we will use the aligned reads in the sorted *bam* format from [the alignment step](https://github.com/shmohammadi86/RNASeq/wiki/Alignment-of-RNA-reads-to-the-reference-genome) and count the number of reads that are mapped to annotated genomic features. 
 
+* [Read counting](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#read-counting)
+* [Counting reads with GenomicsRanges R package](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#counting-reads-with-genomicsranges-r-package)
+  * [Counting modes](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#counting-modes)
+  * [Workflow](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#workflow)
+* [Counting reads using Tuxedo pipeline (Cuffquant/Cuffnorm)](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#counting-reads-using-tuxedo-pipeline-cuffquantcuffnorm)
+* [Remarks on count normalization](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#remarks-on-count-normalization)
+* [Probabilities](https://github.com/shmohammadi86/RNASeq/wiki/Expression-Quantification#going-one-step-further-assigning-probability-of-expression-in-a-given-sample)
+
 INSERT GRAPHIC HERE
 
 ## Read Counting
@@ -9,6 +17,8 @@ There are three main ways to count the number of reads overlapping with genomic 
 1. Write simple bash scripts to use **htseq-count** in the [HTSeq](http://www-huber.embl.de/HTSeq/doc/overview.html) Python package.
 2. Use the [cufflinks](http://cole-trapnell-lab.github.io/cufflinks/) within the Tuxedo pipeline
 3. Write and R script using the **summarizeOverlaps** function in the [GenomicRanges](http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html) Bioconductor package.
+
+In this section, due to time, we will be using the 
 
 ---------------------------------------------------------------------------
 
