@@ -266,7 +266,8 @@ This results in:
 ```
 
 ------------------------
-## Sorting, indexing, and storing alignments
+## Handling and manipulating SAM/BAM files
+
 
 There are two main file formats to store alignments:
 
@@ -275,9 +276,25 @@ There are two main file formats to store alignments:
 
 For a detailed description of these formats, you can refer to the [Sequence Alignment/Map Format Specification](https://samtools.github.io/hts-specs/SAMv1.pdf).
 
+
+### Recover the SAM file
+
+```
+echo extract SAM files back from BAM files
+for i in {1..3}; do 
+   samtools view tophat/f02$i\_case_tophat_out/accepted_hits.bam  > sam/f03$i\_case.sam
+done
+
+for i in {4..6}; do 
+	samtools view tophat/f02$i\_cont_tophat_out/accepted_hits.bam  > sam/f03$i\_cont.sam
+done
+```
+
+### Sort, index, and store BAM files
+
 Different downstream tools might need different "types" of alignment file formats as input. For example, the **htseq-count** tool requires BAM files sorted __by read names__. On the other hand, the **IGV** visualization tool requires the BAM files sorted __by chromosome position__. 
 
-### Sorting BAM files by read names
+#### Sorting BAM files by read names
 
 You can sort a single *bam* file as follows:
 ``` bash
@@ -294,7 +311,7 @@ for i in {1..3}; do samtools sort -n tophat/f02$i\_case_tophat_out/accepted_hits
 for i in {4..6}; do samtools sort -n tophat/f02$i\_cont_tophat_out/accepted_hits.bam  bam_name_sorted/g03$i\_cont_sorted_n; done
 ```
 
-### Sorting and indexing BAM files by chromosome position
+#### Sorting and indexing BAM files by chromosome position
 
 We can use **samtools** to sort the BAM files __by chromosome position__ (standard/default sorting), and then index them:
 
@@ -317,17 +334,3 @@ for i in {4..6}; do
     samtools index bam_sorted_indexed/g03$i\_cont_sorted_n.bam;
 done
 ```
-
-### Recover the SAM file
-
-'''
-echo extract SAM files back from BAM files
-for i in {1..3}; do 
-   samtools view tophat/f02$i\_case_tophat_out/accepted_hits.bam  > sam/f03$i\_case.sam
-done
-
-for i in {4..6}; do 
-	samtools view tophat/f02$i\_cont_tophat_out/accepted_hits.bam  > sam/f03$i\_cont.sam
-done
-
-'''
