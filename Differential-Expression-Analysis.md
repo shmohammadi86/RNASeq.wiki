@@ -62,13 +62,13 @@ library(edgeR)
 
 Read in the count matrix file.
 ```
-data <- read.delim("pnas_expression.txt", row.names=1, stringsAsFactors=FALSE)
+data <- read.table("count_matrix.txt")
 head(data)
 ```
 
 Specify the groups.
 ```
-grps <- c("A","A","B","B")
+grps <- c(rep("case", 3), rep("cont", 3))
 ```
 
 Put the counts and other information into a DGEList object to be passed to the `edgeR` functions.
