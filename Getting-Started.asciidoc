@@ -1,4 +1,4 @@
-#### Open Terminal (OSX)
+# Open Terminal (OSX)
 
 Click search icon in upper right-hand corner of desktop. Type "Terminal" and click on the application.
 
@@ -27,3 +27,6 @@ for d in "$REPO"/tools/*; do
 done
 export PATH
 ```
+
+# Following on your own laptop
+If you are cloning the repository on your own computer, replace every occurrence of "Temporary\ Folder" with where you cloned the repository. Additionally, update the contents of tools/* folder with tools/archive/* with the related version of tools for your operating system.
